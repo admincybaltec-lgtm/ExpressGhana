@@ -22,11 +22,9 @@ services:
         value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
         value: "false"
+      # Set to the client URL, e.g. https://express-ghana-client.onrender.com
       - key: CLIENT_URL
-        fromService:
-          name: express-ghana-client
-          type: web
-          property: url
+        sync: false
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
