@@ -1,9 +1,5 @@
-databases:
-  - name: express-ghana-db
-    plan: free
-    databaseName: express_ghana
-    user: express_ghana
-
+# Reusing an existing free-tier database (Render allows only one).
+# Paste the existing database's "Internal Database URL" when prompted.
 services:
   - type: web
     name: express-ghana-server
@@ -14,10 +10,9 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
+      # Paste the existing database's Internal Database URL.
       - key: DATABASE_URL
-        fromDatabase:
-          name: express-ghana-db
-          property: connectionString
+        sync: false
       - key: DB_SSL
         value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
