@@ -1,0 +1,75 @@
+{
+  "planHash": "0eec0137f60b69e6c79f57a923a80fcd7c123b0bb406c422931d8696db6a8c4b",
+  "phase": "standalone",
+  "recordedAtUtc": "2026-12-01T11:42:56.3001527Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\r\n\u003E apprhyno-flight-server@2.0.0 test\r\n\u003E node --test\r\n\r\n\u2714 requires a server-side Duffel access token (2.9963ms)\r\n\u2714 sends search criteria to Duffel and normalizes returned flight offers (4.467ms)\r\nConnected to SQLite database at C:\\Users\\LENOVO\\OneDrive\\Desktop\\Apprhyno flight\\server\\database.sqlite\r\n\u2714 rejects invalid flight-search criteria without calling the provider (130.8515ms)\r\nDuffel flight search failed: DUFFEL_NOT_CONFIGURED\r\n\u2714 reports missing provider configuration instead of returning demo offers (31.7064ms)\r\n\u2139 tests 4\r\n\u2139 suites 0\r\n\u2139 pass 4\r\n\u2139 fail 0\r\n\u2139 cancelled 0\r\n\u2139 skipped 0\r\n\u2139 todo 0\r\n\u2139 duration_ms 1677.2424\r\n",
+        "durationMs": 3309,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      },
+      {
+        "name": "server-health-with-database",
+        "kind": "http-probe",
+        "verificationMethod": "http-status",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": null,
+        "outputSample": "HTTP 200\n{\u0022status\u0022:\u0022ok\u0022,\u0022database\u0022:\u0022ok\u0022,\u0022message\u0022:\u0022Express Ghana API running\u0022}\n--- server output ---\n\r\n\u003E apprhyno-flight-server@2.0.0 start\r\n\u003E node index.js\r\n\r\nConnected to SQLite database at C:\\Users\\LENOVO\\OneDrive\\Desktop\\Apprhyno flight\\server\\database.sqlite\r\nDatabase tables initialized.\r\nServer running on port 5051\r\n",
+        "durationMs": 1881
+      }
+    ],
+    "executions": [
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "test"
+        ],
+        "cwd": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\Apprhyno flight\\server",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32"
+      },
+      {
+        "source": "server-health-with-database",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\npm.CMD",
+        "args": [
+          "run",
+          "start"
+        ],
+        "cwd": "C:\\Users\\LENOVO\\OneDrive\\Desktop\\Apprhyno flight\\server",
+        "env": {
+          "PORT": "5051"
+        },
+        "prependPath": [],
+        "platform": "win32"
+      }
+    ]
+  }
+}

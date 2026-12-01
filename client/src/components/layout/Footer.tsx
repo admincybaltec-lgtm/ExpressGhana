@@ -1,0 +1,100 @@
+import { Link } from 'react-router-dom';
+import { Mail, MapPin, Phone, Plane, Helicopter, Car, Truck } from 'lucide-react';
+
+const footerLinks = [
+  {
+    title: 'Services',
+    items: [
+      { label: 'Live Flights', href: '/flights', icon: Plane },
+      { label: 'Private Jets', href: '/jets', icon: Helicopter },
+      { label: 'Helicopters', href: '/helicopters', icon: Helicopter },
+      { label: 'Vehicles', href: '/vehicles', icon: Car },
+      { label: 'Freight & Cargo', href: '/freight', icon: Truck },
+      { label: 'Airport Pickups', href: '/pickups', icon: Car },
+    ],
+  },
+  {
+    title: 'Company',
+    items: [
+      { label: 'About Us', href: '/about' },
+      { label: 'Help Center', href: '/help' },
+      { label: 'Terms of Service', href: '/terms' },
+      { label: 'Privacy Policy', href: '/privacy' },
+      { label: 'Careers', href: '/careers' },
+    ],
+  },
+  {
+    title: 'Support',
+    items: [
+      { label: 'Contact Us', href: '/contact', icon: Mail },
+      { label: 'Booking Support', href: '/support', icon: Mail },
+      { label: 'FAQ', href: '/faq' },
+      { label: 'Service Status', href: '/status' },
+    ],
+  },
+];
+
+export function Footer() {
+  return (
+    <footer className="border-t border-slate-800 bg-slate-950 text-slate-300">
+      <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+          <div>
+            <div className="mb-5 flex items-center gap-3">
+              <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-white">
+                <Plane className="h-5 w-5" />
+              </div>
+              <span className="text-xl font-bold tracking-tight text-white">Express<span className="text-brand-300"> Ghana</span></span>
+            </div>
+            <p className="mb-6 max-w-sm text-sm leading-6 text-slate-400">
+              Explore flights, aircraft, ground transport, airport pickups, and freight services from one place.
+            </p>
+            <div className="space-y-3">
+              <p className="flex items-center gap-2 text-sm text-slate-400">
+                <MapPin className="h-4 w-4 shrink-0 text-brand-300" /> Airport bypass road
+              </p>
+              <a href="tel:0597652321" className="flex items-center gap-2 text-sm text-slate-400 transition hover:text-white">
+                <Phone className="h-4 w-4 shrink-0 text-brand-300" /> 0597652321
+              </a>
+              <a
+                href="mailto:info.exportghana@gmail.com"
+                className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
+              >
+                <Mail className="h-4 w-4 shrink-0 text-brand-300" /> info.exportghana@gmail.com
+              </a>
+            </div>
+          </div>
+          {footerLinks.map((section) => (
+            <div key={section.title}>
+              <h3 className="mb-5 text-sm font-bold uppercase tracking-wider text-white">{section.title}</h3>
+              <ul className="space-y-3.5">
+                {section.items.map((item) => (
+                  <li key={item.label}>
+                    <Link
+                      to={item.href}
+                      className="flex items-center gap-2 text-sm text-slate-400 transition-colors hover:text-brand-200"
+                    >
+                      {item.icon && <item.icon className="w-4 h-4" />}
+                      {item.label}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-12 flex flex-col items-center justify-between gap-4 border-t border-slate-800 pt-7 sm:flex-row">
+          <p className="text-center text-xs text-slate-500 sm:text-left">
+            © {new Date().getFullYear()} Express Ghana. All rights reserved.
+          </p>
+          <div className="flex gap-5 text-xs">
+            <Link to="/terms" className="text-slate-500 transition-colors hover:text-brand-200">Terms</Link>
+            <Link to="/privacy" className="text-slate-500 transition-colors hover:text-brand-200">Privacy</Link>
+            <Link to="/contact" className="text-slate-500 transition-colors hover:text-brand-200">Contact</Link>
+          </div>
+        </div>
+      </div>
+    </footer>
+  );
+}
