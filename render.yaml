@@ -51,7 +51,6 @@ services:
   - type: web
     name: express-ghana-client
     runtime: static
-    plan: free
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
