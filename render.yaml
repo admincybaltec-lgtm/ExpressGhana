@@ -1,8 +1,10 @@
-# Reusing an existing free-tier database (Render allows only one).
-# Paste the existing database's "Internal Database URL" when prompted.
+# Render deployment configuration for Express Ghana
+# Two services: API server (web) + Client (static site)
+
 services:
+  # Backend API Server
   - type: web
-    name: express-ghana-server
+    name: express-ghana-api
     runtime: node
     plan: free
     rootDir: server
@@ -10,24 +12,29 @@ services:
     startCommand: npm start
     healthCheckPath: /api/health
     envVars:
-      # Paste the existing database's Internal Database URL.
+      # Database - Render will provide this when you create a PostgreSQL database
       - key: DATABASE_URL
-        sync: false
+        fromDatabase:
+          name: express-ghana-db
+          property: connectionString
       - key: DB_SSL
         value: "true"
       - key: DB_SSL_REJECT_UNAUTHORIZED
         value: "false"
-      # Client URL (default Render hostname for the static site below).
-      # Update in the dashboard if Render assigns a different hostname.
+      
+      # Client URL - Update after client deployment
       - key: CLIENT_URL
         value: "https://express-ghana-client.onrender.com"
+      
+      # Authentication
       - key: JWT_SECRET
         generateValue: true
       - key: JWT_EXPIRES_IN
         value: "7d"
       - key: BCRYPT_SALT_ROUNDS
         value: "10"
-      # Optional integrations. Leave empty to disable; fill in later.
+      
+      # Optional integrations - configure in Render dashboard after deploy
       - key: ADMIN_EMAIL
         value: ""
       - key: DUFFEL_ACCESS_TOKEN
@@ -45,18 +52,26 @@ services:
       - key: SMTP_PASS
         value: ""
 
+  # Frontend Static Site
   - type: web
     name: express-ghana-client
     runtime: static
+    plan: free
     rootDir: client
     buildCommand: npm install && npm run build
     staticPublishPath: ./dist
     envVars:
-      # Server API base. Update in the dashboard if Render assigns a
-      # different hostname for the server, then redeploy the client.
+      # API base URL - Update after API deployment
       - key: VITE_API_BASE
-        value: "https://express-ghana-server.onrender.com/api"
+        value: "https://express-ghana-api.onrender.com/api"
     routes:
       - type: rewrite
         source: /*
         destination: /index.html
+
+# PostgreSQL Database (free tier available)
+databases:
+  - name: express-ghana-db
+    databaseName: express_ghana
+    user: express_ghana
+    plan: free
