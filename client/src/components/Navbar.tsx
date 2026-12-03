@@ -1,7 +1,13 @@
 import { Link, useNavigate } from 'react-router-dom';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, Plane, Helicopter, Car, LogOut, Briefcase, User, Truck, Shield } from 'lucide-react';
+import { Menu, X, Plane, Helicopter, Car, LogOut, Briefcase, User, Truck, Shield, Download, MonitorSmartphone } from 'lucide-react';
+
+interface BeforeInstallPromptEvent extends Event {
+  readonly platforms: string[];
+  readonly userChoice: Promise<{ outcome: 'accepted' | 'dismissed'; platform: string }>;
+  prompt(): Promise<void>;
+}
 
 const navItems = [
   { label: 'Live Flights', href: '/flights', icon: Plane },
@@ -16,6 +22,52 @@ export function Navbar() {
   const { user, logout } = useAuth();
   const navigate = useNavigate();
   const [open, setOpen] = useState(false);
+  const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
+  const [showInstallButton, setShowInstallButton] = useState(false);
+  const [isInstalled, setIsInstalled] = useState(false);
+
+  useEffect(() => {
+    const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
+    const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+    const isInWebAppiOS = (window.navigator as any).standalone === true;
+
+    if (isStandalone || isInWebAppiOS) {
+      setIsInstalled(true);
+      return;
+    }
+
+    const handleBeforeInstallPrompt = (e: BeforeInstallPromptEvent) => {
+      e.preventDefault();
+      setDeferredPrompt(e);
+      setShowInstallButton(true);
+    };
+
+    const handleAppInstalled = () => {
+      setIsInstalled(true);
+      setShowInstallButton(false);
+      setDeferredPrompt(null);
+    };
+
+    window.addEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+    window.addEventListener('appinstalled', handleAppInstalled);
+
+    return () => {
+      window.removeEventListener('beforeinstallprompt', handleBeforeInstallPrompt);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const handleInstall = async () => {
+    if (!deferredPrompt) return;
+
+    deferredPrompt.prompt();
+    const { outcome } = await deferredPrompt.userChoice;
+
+    if (outcome === 'accepted') {
+      setShowInstallButton(false);
+      setDeferredPrompt(null);
+    }
+  };
 
   return (
     <>
@@ -77,6 +129,17 @@ export function Navbar() {
                   </Link>
                 </>
               )}
+              {!isInstalled && showInstallButton && deferredPrompt && (
+                <button
+                  onClick={handleInstall}
+                  className="flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95"
+                  aria-label="Install Express Ghana app"
+                >
+                  <Download className="h-4 w-4" />
+                  <span className="hidden sm:inline">Install App</span>
+                  <MonitorSmartphone className="h-4 w-4 sm:hidden" />
+                </button>
+              )}
             </div>
 
             <button
@@ -121,6 +184,16 @@ export function Navbar() {
               >
                 <Shield className="h-5 w-5 text-brand-700" /> Admin dashboard
               </Link>
+            )}
+            {!isInstalled && showInstallButton && deferredPrompt && (
+              <button
+                onClick={() => { handleInstall(); setOpen(false); }}
+                className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-white bg-brand-700 transition-colors hover:bg-brand-800"
+              >
+                <Download className="h-5 w-5 text-brand-700" />
+                <MonitorSmartphone className="h-5 w-5 text-brand-700" />
+                <span>Install App</span>
+              </button>
             )}
           </nav>
           <div className="border-t border-gray-100 bg-gray-50 px-4 py-4 sm:px-6">
