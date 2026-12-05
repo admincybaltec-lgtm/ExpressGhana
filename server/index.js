@@ -42,9 +42,9 @@ const server = init().then(async () => {
   try {
     const row = await get('SELECT COUNT(*) AS c FROM products');
     if (!row || row.c === 0) {
-      const { runSeed } = require('./add-more-products');
-      await runSeed();
-      console.log('Seeded products');
+      const { importAll } = require('./import-categories');
+      await importAll();
+      console.log('Seeded products from categories');
     }
   } catch (e) { console.error('Seed check failed', e); }
   const s = app.listen(PORT, () => {
