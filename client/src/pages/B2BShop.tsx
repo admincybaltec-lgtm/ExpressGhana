@@ -194,8 +194,8 @@ export function B2BShop() {
                 <label className="label">Category</label>
                 <select className="input" value={filters.category} onChange={(e) => handleFilterChange('category', e.target.value)}>
                   <option value="">All categories</option>
-                  {categories.map((cat) => (
-                    <option key={cat.value} value={cat.value}>{cat.label} ({cat.count})</option>
+                  {(categories.length ? categories : ALL_CATEGORIES.map(c => ({ value: c.toLowerCase().replace(/[, &]/g, '_').replace(/ /g, '_').replace(/_+/g, '_'), label: c, count: 0 }))).map((cat) => (
+                    <option key={cat.value} value={cat.value}>{cat.label}{cat.count ? ` (${cat.count})` : ''}</option>
                   ))}
                 </select>
               </div>
