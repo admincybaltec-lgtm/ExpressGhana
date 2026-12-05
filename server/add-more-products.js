@@ -220,7 +220,17 @@ const additionalProducts = [
     'active'
   ],
 
-  // More Consumables
+  // Diverse marketplace products
+  ['Premium Perfume - Chanel No.5 100ml', 'Classic floral aldehyde fragrance. Authentic, sealed.', 'other', 120.00, 'USD', 'piece', 200, 1, 'https://placehold.co/600x400/8b5cf6/ffffff?text=Chanel+No5+Perfume', 'Volume: 100ml\nType: EDP\nOrigin: France', 'active'],
+  ['Smartphone - iPhone 15 Pro 256GB', 'Latest Apple flagship with A17 Pro chip.', 'consumer_electronics', 999.00, 'USD', 'piece', 50, 1, 'https://placehold.co/600x400/111827/ffffff?text=iPhone+15+Pro', 'Storage: 256GB\nColor: Natural Titanium', 'active'],
+  ['Men Cotton T-Shirt Pack of 5', 'Breathable cotton t-shirts in assorted colors.', 'apparel_accessories', 25.00, 'USD', 'pack', 500, 10, 'https://placehold.co/600x400/2563eb/ffffff?text=Cotton+TShirt+Pack', 'Material: 100% Cotton\nSizes: S-XXL', 'active'],
+  ['Organic Olive Oil - Extra Virgin 1L', 'Cold-pressed extra virgin olive oil.', 'agriculture_food', 18.50, 'USD', 'bottle', 300, 6, 'https://placehold.co/600x400/16a34a/ffffff?text=Extra+Virgin+Olive+Oil', 'Volume: 1L\nOrigin: Spain', 'active'],
+  ['LED Desk Lamp - Adjustable', 'Energy-efficient LED lamp with touch control.', 'lights_lighting', 32.00, 'USD', 'piece', 150, 1, 'https://placehold.co/600x400/f59e0b/ffffff?text=LED+Desk+Lamp', 'Power: 12W\nColor Temp: 3000-6500K', 'active'],
+  ['Office Chair - Ergonomic Mesh', 'Adjustable ergonomic office chair.', 'furniture', 149.00, 'USD', 'piece', 80, 1, 'https://placehold.co/600x400/6b7280/ffffff?text=Ergonomic+Office+Chair', 'Material: Mesh + Foam\nWeight Capacity: 120kg', 'active'],
+  ['Industrial Drill Press - 16 Speed', 'Heavy-duty drill press for metal/wood.', 'machinery', 580.00, 'USD', 'unit', 15, 1, 'https://placehold.co/600x400/78350f/ffffff?text=Industrial+Drill+Press', 'Speeds: 16\nChuck: 5/8"', 'active'],
+  ['Laptop Backpack - 15.6 inch', 'Water-resistant laptop backpack.', 'bags_cases_boxes', 39.99, 'USD', 'piece', 250, 1, 'https://placehold.co/600x400/0ea5e9/ffffff?text=Laptop+Backpack', 'Fits: 15.6 inch\nMaterial: Polyester', 'active'],
+  ['Vitamin C Serum - 30ml', 'Brightening vitamin C serum for skin.', 'health_medicine', 22.00, 'USD', 'bottle', 400, 1, 'https://placehold.co/600x400/ec4899/ffffff?text=Vitamin+C+Serum', 'Volume: 30ml\nConcentration: 20%', 'active'],
+  ['Building Blocks Set - 500 pcs', 'Educational building blocks for kids.', 'toys', 29.99, 'USD', 'set', 180, 1, 'https://placehold.co/600x400/f97316/ffffff?text=Building+Blocks+Set', 'Pieces: 500\nAge: 3+', 'active'],
   [
     'Aviation Grease - Mobilgrease 28',
     'Wide-temperature synthetic grease for aircraft bearings and gears. MIL-PRF-81322G.',
