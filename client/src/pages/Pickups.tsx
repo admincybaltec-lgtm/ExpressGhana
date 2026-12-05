@@ -135,12 +135,19 @@ export function Pickups() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="label">Vehicle Type</label>
-                  <Select
-                    label=""
-                    options={VEHICLE_TYPES.map((v) => ({ value: v.value, label: `${v.label} - $${v.price}` }))}
+                  <Input
+                    type="text"
+                    list="vehicle-types"
+                    required
+                    placeholder="e.g. Sedan, SUV, Van, Limousine or type your own"
                     value={form.vehicle_type}
                     onChange={(e) => setForm({ ...form, vehicle_type: e.target.value })}
                   />
+                  <datalist id="vehicle-types">
+                    {VEHICLE_TYPES.map((v) => (
+                      <option key={v.value} value={v.label} />
+                    ))}
+                  </datalist>
                 </div>
                 <div className="space-y-2">
                   <label className="label flex items-center gap-1"><Users className="h-4 w-4" /> Passengers</label>
