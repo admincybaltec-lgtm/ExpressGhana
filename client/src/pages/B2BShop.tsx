@@ -163,19 +163,18 @@ export function B2BShop() {
           <h2 className="text-2xl font-bold text-gray-900">Discover a vast array of offerings</h2>
           <Link to="/b2b-shop" className="text-blue-600 font-medium flex items-center gap-1 hover:underline">View all <ChevronRight className="h-4 w-4" /></Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {ALL_CATEGORIES.map((name) => (
-            <button
-              key={name}
-              onClick={() => handleFilterChange('category', name.toLowerCase().replace(/[, &]/g, '_').replace(/ /g, '_').replace(/_+/g, '_'))}
-              className="group flex flex-col items-center gap-2 p-4 rounded-xl bg-white border border-gray-100 hover:border-blue-300 hover:shadow-md transition-all"
-            >
-              <div className="h-12 w-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <Package className="h-6 w-6" />
-              </div>
-              <span className="text-xs font-medium text-gray-700 text-center">{name}</span>
-            </button>
-          ))}
+        <div className="max-w-md">
+          <label className="label">Browse by category</label>
+          <select
+            className="input"
+            value={filters.category}
+            onChange={(e) => handleFilterChange('category', e.target.value)}
+          >
+            <option value="">All categories</option>
+            {ALL_CATEGORIES.map((name) => (
+              <option key={name} value={name.toLowerCase().replace(/[, &]/g, '_').replace(/ /g, '_').replace(/_+/g, '_')}>{name}</option>
+            ))}
+          </select>
         </div>
       </section>
 
