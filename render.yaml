@@ -23,8 +23,8 @@ services:
         value: "false"
       
       # Client URL - Update after client deployment
-      - key: CLIENT_URL
-        value: "https://express-ghana-client.onrender.com"
+  - key: CLIENT_URL
+    value: "https://express-ghana-client-4spd.onrender.com"
       
       # Authentication
       - key: JWT_SECRET
