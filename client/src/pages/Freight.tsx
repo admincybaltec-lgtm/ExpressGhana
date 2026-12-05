@@ -1,8 +1,6 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
 import api, { type Freight } from '../api/api';
-import { useAuth } from '../context/AuthContext';
-import { Truck, Package, Briefcase } from 'lucide-react';
+import { Truck, Package, Briefcase, MapPin, Calendar, Weight } from 'lucide-react';
 import { formatCurrency } from '../lib/utils';
 import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
@@ -105,164 +103,145 @@ export function Freight() {
         caption="Move your cargo from origin to destination with confidence."
       />
 
-      <div className="mx-auto w-[calc(100%-2rem)] max-w-7xl pb-16">
-        <div className="grid md:grid-cols-12 gap-6">
-          <div className="md:col-span-4 lg:col-span-3">
+      <div className="mx-auto max-w-5xl px-4 py-12 space-y-10">
+        <Card className="overflow-hidden">
+          <div className="bg-gradient-to-r from-blue-600 to-indigo-700 p-6 text-white">
+            <div className="flex items-center gap-3">
+              <ServiceIcon className="h-8 w-8" />
+              <div>
+                <h2 className="text-xl font-bold">Book a Freight Shipment</h2>
+                <p className="text-blue-100 text-sm">Fill in the details below to request a quote.</p>
+              </div>
+            </div>
+          </div>
+          <div className="p-6 sm:p-8">
+            {error && (
+              <div className="mb-4 p-4 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">{error}</div>
+            )}
+            {success && (
+              <div className="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm">{success}</div>
+            )}
+            <form onSubmit={handleSubmit} className="space-y-6">
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="label">Service Type</label>
+                  <Select
+                    label=""
+                    options={SERVICE_TYPES.map(s => ({ value: s.value, label: s.label }))}
+                    value={form.service_type}
+                    onChange={(e) => setForm({ ...form, service_type: e.target.value })}
+                  />
+                </div>
+                <div className="space-y-2">
+                  <label className="label">Cargo Type</label>
+                  <Select
+                    label=""
+                    options={CARGO_TYPES.map(c => ({ value: c.value, label: c.label }))}
+                    value={form.cargo_type}
+                    onChange={(e) => setForm({ ...form, cargo_type: e.target.value })}
+                  />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="label flex items-center gap-1"><MapPin className="h-4 w-4" /> Origin</label>
+                  <Input type="text" required placeholder="e.g. Accra Port" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <label className="label flex items-center gap-1"><MapPin className="h-4 w-4" /> Destination</label>
+                  <Input type="text" required placeholder="e.g. Kumasi Warehouse" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="label flex items-center gap-1"><Calendar className="h-4 w-4" /> Pickup Date</label>
+                  <Input type="date" required value={form.pickup_date} onChange={(e) => setForm({ ...form, pickup_date: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <label className="label flex items-center gap-1"><Calendar className="h-4 w-4" /> Delivery Date</label>
+                  <Input type="date" value={form.delivery_date} onChange={(e) => setForm({ ...form, delivery_date: e.target.value })} />
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div className="space-y-2">
+                  <label className="label flex items-center gap-1"><Weight className="h-4 w-4" /> Weight (kg)</label>
+                  <Input type="number" min="0" required value={form.weight_kg} onChange={(e) => setForm({ ...form, weight_kg: e.target.value })} />
+                </div>
+                <div className="space-y-2">
+                  <label className="label">Dimensions</label>
+                  <Input type="text" placeholder="e.g. 2x1x1 m" value={form.dimensions} onChange={(e) => setForm({ ...form, dimensions: e.target.value })} />
+                </div>
+              </div>
+
+              <div className="space-y-2">
+                <label className="label">Description</label>
+                <Input as="textarea" rows={3} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
+              </div>
+
+              <Button type="submit" className="w-full" size="lg">
+                <ServiceIcon className="w-4 h-4 mr-2" /> Request Shipping Quote
+              </Button>
+            </form>
+          </div>
+        </Card>
+
+        <div>
+          <h3 className="text-xl font-bold text-gray-900 mb-4">My Freight Bookings</h3>
+          {error && <div role="alert" className="mb-4 p-4 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">{error}</div>}
+          {loading ? (
+            <Card className="p-12 text-center text-gray-500">Loading freight bookings...</Card>
+          ) : freights.length === 0 && !error ? (
+            <Card className="p-12 text-center">
+              <Truck className="w-16 h-16 text-gray-300 mx-auto mb-4" />
+              <p className="text-lg font-bold text-gray-900 mb-2">No freight bookings yet</p>
+              <p className="text-gray-500">Start by creating your first freight booking above.</p>
+            </Card>
+          ) : (
             <Card>
-              <div className="p-6">
-                <h3 className="font-bold text-gray-900 mb-6">Book Freight Service</h3>
-                {error && (
-                  <div className="mb-4 p-4 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">{error}</div>
-                )}
-                {success && (
-                  <div className="mb-4 p-4 rounded-xl bg-emerald-50 border border-emerald-100 text-emerald-700 text-sm">{success}</div>
-                )}
-                <form onSubmit={handleSubmit} className="space-y-4">
-                  <div className="space-y-2">
-                    <label className="label">Service Type</label>
-                    <Select
-                      label=""
-                      options={SERVICE_TYPES.map(s => ({ value: s.value, label: s.label }))}
-                      value={form.service_type}
-                      onChange={(e) => setForm({ ...form, service_type: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Cargo Type</label>
-                    <Select
-                      label=""
-                      options={CARGO_TYPES.map(c => ({ value: c.value, label: c.label }))}
-                      value={form.cargo_type}
-                      onChange={(e) => setForm({ ...form, cargo_type: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Origin</label>
-                    <Input
-                      type="text"
-                      required
-                      placeholder="e.g. Accra Port"
-                      value={form.origin}
-                      onChange={(e) => setForm({ ...form, origin: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Destination</label>
-                    <Input
-                      type="text"
-                      required
-                      placeholder="e.g. Kumasi Warehouse"
-                      value={form.destination}
-                      onChange={(e) => setForm({ ...form, destination: e.target.value })}
-                    />
-                  </div>
-                  <div className="grid grid-cols-2 gap-4">
-                    <div className="space-y-2">
-                      <label className="label">Pickup Date</label>
-                      <Input
-                        type="date"
-                        required
-                        value={form.pickup_date}
-                        onChange={(e) => setForm({ ...form, pickup_date: e.target.value })}
-                      />
-                    </div>
-                    <div className="space-y-2">
-                      <label className="label">Delivery Date</label>
-                      <Input
-                        type="date"
-                        value={form.delivery_date}
-                        onChange={(e) => setForm({ ...form, delivery_date: e.target.value })}
-                      />
-                    </div>
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Weight (kg)</label>
-                    <Input
-                      type="number"
-                      min="0"
-                      required
-                      value={form.weight_kg}
-                      onChange={(e) => setForm({ ...form, weight_kg: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Dimensions</label>
-                    <Input
-                      type="text"
-                      placeholder="e.g. 2x1x1 m"
-                      value={form.dimensions}
-                      onChange={(e) => setForm({ ...form, dimensions: e.target.value })}
-                    />
-                  </div>
-                  <div className="space-y-2">
-                    <label className="label">Description</label>
-                    <Input as="textarea" rows={2} value={form.description} onChange={(e) => setForm({ ...form, description: e.target.value })} />
-                  </div>
-                  <Button type="submit" className="w-full" size="lg">
-                    <ServiceIcon className="w-4 h-4 mr-2" /> Book Freight
-                  </Button>
-                </form>
+              <div className="overflow-x-auto">
+                <table className="w-full text-left text-sm">
+                  <thead className="bg-gray-50">
+                    <tr>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Reference</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Service</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Route</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Date</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Weight</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Price</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Status</th>
+                      <th className="px-4 py-3 font-medium text-gray-500 uppercase">Action</th>
+                    </tr>
+                  </thead>
+                  <tbody className="divide-y divide-gray-100">
+                    {freights.map((f) => (
+                      <tr key={f.id} className="hover:bg-gray-50 transition-colors">
+                        <td className="px-4 py-3 text-sm text-gray-900 font-medium">{f.booking_reference}</td>
+                        <td className="px-4 py-3 text-sm text-gray-600 capitalize">{f.service_type}</td>
+                        <td className="px-4 py-3 text-sm text-gray-600">
+                          <div>{f.origin}</div>
+                          <div className="text-xs text-gray-400 mt-1">{f.destination}</div>
+                        </td>
+                        <td className="px-4 py-3 text-sm text-gray-600">{f.pickup_date}</td>
+                        <td className="px-4 py-3 text-sm text-gray-600">{f.weight_kg} kg</td>
+                        <td className="px-4 py-3 text-sm font-medium text-gray-900">{formatCurrency(f.total_price, f.currency)}</td>
+                        <td className="px-4 py-3 text-sm">
+                          <Badge variant={f.status === 'confirmed' ? 'success' : 'default'}>{f.status}</Badge>
+                        </td>
+                        <td className="px-4 py-3 text-sm">
+                          {f.status === 'pending' && (
+                            <button onClick={() => cancelFreight(f.id)} className="text-red-600 text-xs hover:underline font-medium">Cancel</button>
+                          )}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
               </div>
             </Card>
-          </div>
-
-          <div className="md:col-span-8 lg:col-span-9">
-            <div className="flex items-center justify-between mb-6">
-              <h3 className="font-bold text-gray-900">My Freight Bookings</h3>
-            </div>
-            {error && <div role="alert" className="mb-4 p-4 rounded-xl bg-red-50 border border-red-100 text-red-700 text-sm">{error}</div>}
-            {loading ? (
-              <Card className="p-12 text-center text-gray-500">Loading freight bookings...</Card>
-            ) : freights.length === 0 && !error ? (
-              <Card className="p-12 text-center">
-                <Truck className="w-16 h-16 text-gray-300 mx-auto mb-4" />
-                <p className="text-lg font-bold text-gray-900 mb-2">No freight bookings yet</p>
-                <p className="text-gray-500">Start by creating your first freight booking.</p>
-              </Card>
-            ) : (
-              <Card>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-sm">
-                    <thead className="bg-gray-50">
-                      <tr>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Reference</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Service</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Route</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Date</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Weight</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Price</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Status</th>
-                        <th className="px-4 py-3 font-medium text-gray-500 uppercase">Action</th>
-                      </tr>
-                    </thead>
-                    <tbody className="divide-y divide-gray-100">
-                      {freights.map((f) => (
-                        <tr key={f.id} className="hover:bg-gray-50 transition-colors">
-                          <td className="px-4 py-3 text-sm text-gray-900 font-medium">{f.booking_reference}</td>
-                          <td className="px-4 py-3 text-sm text-gray-600 capitalize">{f.service_type}</td>
-                          <td className="px-4 py-3 text-sm text-gray-600">
-                            <div>{f.origin}</div>
-                            <div className="text-xs text-gray-400 mt-1">{f.destination}</div>
-                          </td>
-                          <td className="px-4 py-3 text-sm text-gray-600">{f.pickup_date}</td>
-                          <td className="px-4 py-3 text-sm text-gray-600">{f.weight_kg} kg</td>
-                          <td className="px-4 py-3 text-sm font-medium text-gray-900">{formatCurrency(f.total_price, f.currency)}</td>
-                          <td className="px-4 py-3 text-sm">
-                            <Badge variant={f.status === 'confirmed' ? 'success' : 'default'}>{f.status}</Badge>
-                          </td>
-                          <td className="px-4 py-3 text-sm">
-                            {f.status === 'pending' && (
-                              <button onClick={() => cancelFreight(f.id)} className="text-red-600 text-xs hover:underline font-medium">Cancel</button>
-                            )}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </Card>
-            )}
-          </div>
+          )}
         </div>
       </div>
     </div>
