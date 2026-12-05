@@ -10,6 +10,7 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const navItems = [
+  { label: 'Home', href: '/', icon: Plane },
   { label: 'Private Jets', href: '/jets', icon: Helicopter },
   { label: 'Helicopters', href: '/helicopters', icon: Helicopter },
   { label: 'Vehicles', href: '/vehicles', icon: Car },
