@@ -30,14 +30,12 @@ const CATEGORY_LABELS: Record<string, string> = {
 };
 
 const ALL_CATEGORIES = [
-  'Agriculture & Food','Food & Beverages','Drinks','Apparel & Accessories','Clothing','Shoes',
-  'Arts & Crafts','Auto Parts & Accessories','Bags, Cases & Boxes','Chemicals','Computer Products',
-  'Construction & Decoration','Consumer Electronics','Electrical & Electronics','Furniture',
-  'Health & Medicine','Cosmetics','Jewelry','Industrial Equipment','Instruments & Meters',
-  'Light Industry','Lights & Lighting','Machinery','Metallurgy, Mineral & Energy','Office Supplies',
-  'Packaging & Printing','Security & Protection','Service','Sporting Goods','Textile',
-  'Tools & Hardware','Toys','Transportation','Aviation Parts','Ground Equipment','Safety Gear',
-  'Consumables','Fuel & Oil','Other'
+  'Agriculture & Food','Apparel & Accessories','Arts & Crafts','Auto, Motorcycle Parts & Accessories',
+  'Bags, Cases & Boxes','Chemicals','Computer Products','Construction & Decoration','Consumer Electronics',
+  'Electrical & Electronics','Furniture','Health & Medicine','Industrial Equipment & Components',
+  'Instruments & Meters','Light Industry & Daily Use','Lights & Lighting','Manufacturing & Processing Machinery',
+  'Metallurgy, Mineral & Energy','Office Supplies','Packaging & Printing','Security & Protection','Service',
+  'Sporting Goods & Recreation','Textile','Tools & Hardware','Toys','Transportation'
 ];
 
 // in component, replace categories usage:
