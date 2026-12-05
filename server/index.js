@@ -7,7 +7,7 @@ const { close, get } = require('./config/db');
 const app = express();
 const PORT = process.env.PORT || 5000;
 
-app.use(cors({ origin: process.env.CLIENT_URL || 'http://localhost:5173' }));
+app.use(cors({ origin: '*' }));
 app.use(express.json());
 
 app.get('/', (req, res) => {
@@ -40,13 +40,10 @@ app.use('/api/users', require('./routes/users'));
 
 const server = init().then(async () => {
   try {
-    const row = await get('SELECT COUNT(*) AS c FROM products');
-    if (!row || row.c === 0) {
-      const { importAll } = require('./import-categories');
-      await importAll();
-      console.log('Seeded products from categories');
-    }
-  } catch (e) { console.error('Seed check failed', e); }
+    const { importAll } = require('./import-categories');
+    await importAll();
+    console.log('Imported category products');
+  } catch (e) { console.error('Import failed', e); }
   const s = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });
