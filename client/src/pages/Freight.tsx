@@ -105,7 +105,8 @@ export function Freight() {
         caption="Move your cargo from origin to destination with confidence."
       />
 
-      <div className="grid md:grid-cols-12 gap-6">
+      <div className="mx-auto w-[calc(100%-2rem)] max-w-7xl pb-16">
+        <div className="grid md:grid-cols-12 gap-6">
         <div className="md:col-span-4 lg:col-span-3">
           <Card>
             <div className="p-6">
