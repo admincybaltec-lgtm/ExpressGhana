@@ -38,7 +38,15 @@ app.use('/api/products', require('./routes/products'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/users', require('./routes/users'));
 
-const server = init().then(() => {
+const server = init().then(async () => {
+  try {
+    const row = await get('SELECT COUNT(*) AS c FROM products');
+    if (!row || row.c === 0) {
+      const { runSeed } = require('./add-more-products');
+      await runSeed();
+      console.log('Seeded products');
+    }
+  } catch (e) { console.error('Seed check failed', e); }
   const s = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

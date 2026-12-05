@@ -285,7 +285,7 @@ const additionalProducts = [
   ],
 ];
 
-async function addProducts() {
+async function runSeed() {
   for (const product of additionalProducts) {
     const existing = await get('SELECT id FROM products WHERE name = ? LIMIT 1', [product[0]]);
     if (!existing) {
@@ -293,16 +293,12 @@ async function addProducts() {
         'INSERT INTO products (name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
         product
       );
-      console.log(`Added: ${product[0]}`);
-    } else {
-      console.log(`Skipped (exists): ${product[0]}`);
     }
   }
-  console.log('All additional products processed');
-  process.exit(0);
 }
 
-addProducts().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+if (require.main === module) {
+  runSeed().then(() => { console.log('All additional products processed'); process.exit(0); }).catch(err => { console.error(err); process.exit(1); });
+} else {
+  module.exports = { runSeed };
+}
