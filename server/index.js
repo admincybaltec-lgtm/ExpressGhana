@@ -25,7 +25,6 @@ app.get('/api/health', async (req, res) => {
 });
 
 app.use('/api/auth', require('./routes/auth'));
-app.use('/api/flights', require('./routes/flights'));
 app.use('/api/bookings', require('./routes/bookings'));
 app.use('/api/jets', require('./routes/jets'));
 app.use('/api/jet-bookings', require('./routes/jetBookings'));
@@ -35,6 +34,7 @@ app.use('/api/helicopters', require('./routes/helicopters'));
 app.use('/api/helicopter-bookings', require('./routes/helicopterBookings'));
 app.use('/api/vehicles', require('./routes/vehicles'));
 app.use('/api/vehicle-bookings', require('./routes/vehicleBookings'));
+app.use('/api/products', require('./routes/products'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/users', require('./routes/users'));
 

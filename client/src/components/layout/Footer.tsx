@@ -1,18 +1,7 @@
 import { Link } from 'react-router-dom';
-import { Mail, MapPin, Phone, Plane, Helicopter, Car, Truck } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 
 const footerLinks = [
-  {
-    title: 'Services',
-    items: [
-      { label: 'Live Flights', href: '/flights', icon: Plane },
-      { label: 'Private Jets', href: '/jets', icon: Helicopter },
-      { label: 'Helicopters', href: '/helicopters', icon: Helicopter },
-      { label: 'Vehicles', href: '/vehicles', icon: Car },
-      { label: 'Freight & Cargo', href: '/freight', icon: Truck },
-      { label: 'Airport Pickups', href: '/pickups', icon: Car },
-    ],
-  },
   {
     title: 'Company',
     items: [

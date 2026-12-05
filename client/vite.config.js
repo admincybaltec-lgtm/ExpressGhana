@@ -72,11 +72,18 @@ export default defineConfig({
         categories: ['travel', 'business'],
         shortcuts: [
           {
-            name: 'Book Flights',
-            short_name: 'Flights',
-            description: 'Search and book flights',
-            url: '/flights',
-            icons: [{ src: '/icons/flight-icon.png', sizes: '192x192' }]
+            name: 'Private Jets',
+            short_name: 'Jets',
+            description: 'Explore private jet charter options',
+            url: '/jets',
+            icons: [{ src: '/icons/jet-icon.png', sizes: '192x192' }]
+          },
+          {
+            name: 'B2B Shop',
+            short_name: 'B2B Shop',
+            description: 'Aviation parts and industrial supplies',
+            url: '/b2b-shop',
+            icons: [{ src: '/icons/shop-icon.png', sizes: '192x192' }]
           },
           {
             name: 'My Bookings',

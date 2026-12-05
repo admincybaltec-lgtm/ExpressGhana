@@ -239,6 +239,29 @@ export type VehicleBooking = {
   registration?: string;
 };
 
+export type Product = {
+  id: number;
+  name: string;
+  description?: string;
+  category: string;
+  price: number;
+  currency: string;
+  unit: string;
+  stock_quantity: number;
+  min_order_quantity: number;
+  images?: string;
+  specifications?: string;
+  status: string;
+  created_at: string;
+  updated_at: string;
+};
+
+export type ProductCategory = {
+  value: string;
+  label: string;
+  count: number;
+};
+
 export type Stats = {
   users: number;
   flights: number;

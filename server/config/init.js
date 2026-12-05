@@ -215,6 +215,23 @@ async function init() {
     FOREIGN KEY (vehicle_id) REFERENCES vehicles(id)
   `);
 
+  await createTable('products', `
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    description TEXT,
+    category TEXT NOT NULL,
+    price REAL NOT NULL,
+    currency TEXT DEFAULT 'USD',
+    unit TEXT DEFAULT 'piece',
+    stock_quantity INTEGER DEFAULT 0,
+    min_order_quantity INTEGER DEFAULT 1,
+    images TEXT,
+    specifications TEXT,
+    status TEXT DEFAULT 'active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  `);
+
   const idxSql = [
     'idx_flights_route ON flights(origin, destination, departure_date)',
     'idx_bookings_user ON bookings(user_id)',
@@ -223,6 +240,8 @@ async function init() {
     'idx_freights_user ON freights(user_id)',
     'idx_helicopter_bookings_user ON helicopter_bookings(user_id)',
     'idx_vehicle_bookings_user ON vehicle_bookings(user_id)',
+    'idx_products_category ON products(category)',
+    'idx_products_status ON products(status)',
   ];
 
   for (const idx of idxSql) {

@@ -7,7 +7,7 @@ import { InstallPrompt } from './components/InstallPrompt';
 import { Home } from './pages/Home';
 import { Login } from './pages/Login';
 import { Register } from './pages/Register';
-import { FlightSearch } from './pages/FlightSearch';
+
 import { MyBookings } from './pages/MyBookings';
 import { JetBrowse } from './pages/JetBrowse';
 import { JetBooking } from './pages/JetBooking';
@@ -20,6 +20,8 @@ import { Pickups } from './pages/Pickups';
 import { Dashboard } from './pages/Dashboard';
 import { Admin } from './pages/Admin';
 import { FooterInfoPage } from './pages/FooterInfo';
+import { B2BShop } from './pages/B2BShop';
+import { ProductDetail } from './pages/ProductDetail';
 
 function App() {
   return (
@@ -32,7 +34,6 @@ function App() {
               <Route path="/" element={<Home />} />
               <Route path="/login" element={<Login />} />
               <Route path="/register" element={<Register />} />
-              <Route path="/flights" element={<FlightSearch />} />
               <Route path="/jets" element={<JetBrowse />} />
               <Route path="/jets/:id/book" element={<JetBooking />} />
               <Route path="/helicopters" element={<Helicopters />} />
@@ -41,6 +42,8 @@ function App() {
               <Route path="/vehicles/:id/book" element={<VehicleBooking />} />
               <Route path="/freight" element={<ProtectedRoute><Freight /></ProtectedRoute>} />
               <Route path="/pickups" element={<ProtectedRoute><Pickups /></ProtectedRoute>} />
+              <Route path="/b2b-shop" element={<B2BShop />} />
+              <Route path="/b2b-shop/:id" element={<ProductDetail />} />
               <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />
               <Route path="/admin" element={<ProtectedRoute><Admin /></ProtectedRoute>} />

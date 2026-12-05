@@ -1,20 +1,11 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useEffect, useState } from 'react';
 import {
-  Plane, Helicopter, Car, Package, MapPin, Phone, Mail,
-  ArrowRight, ChevronLeft, ChevronRight, Pause, Play
+  Helicopter, Car, Package, MapPin, Phone, Mail,
+  ArrowRight, ChevronLeft, ChevronRight, Pause, Play, Box
 } from 'lucide-react';
-import { isLiveFlightRegionId, liveFlightRegions, type LiveFlightRegionId } from '../lib/liveFlightRegions';
 
 const services = [
-  {
-    icon: Plane,
-    title: 'Live flight tracking',
-    desc: 'View aircraft currently transmitting near selected airports in Ghana.',
-    href: '/flights',
-    image: '/images/flight-wing.jpg',
-    alt: 'View from an aircraft above the clouds',
-  },
   {
     icon: Helicopter,
     title: 'Private jets',
@@ -55,33 +46,41 @@ const services = [
     image: '/images/cargo-port.jpg',
     alt: 'Freight containers at a port',
   },
+  {
+    icon: Box,
+    title: 'B2B Shop',
+    desc: 'Aviation parts, ground equipment, safety gear, and industrial supplies.',
+    href: '/b2b-shop',
+    image: '/images/cargo-port.jpg',
+    alt: 'Industrial warehouse with equipment',
+  },
 ];
 
 const steps = [
   {
     number: '01',
     title: 'Choose a service',
-    desc: 'Select flights, aircraft, vehicles, airport pickups, or freight.',
+    desc: 'Select aircraft, vehicles, airport pickups, freight, or B2B shop.',
     icon: MapPin,
   },
   {
     number: '02',
     title: 'Review the details',
     desc: 'Check the route, dates, listing information, and any booking conditions.',
-    icon: Plane,
+    icon: Helicopter,
   },
   {
     number: '03',
     title: 'Continue with your service',
-    desc: 'Follow the service-page instructions. Live aircraft positions do not reserve airline tickets.',
+    desc: 'Follow the service-page instructions to complete your request.',
     icon: ArrowRight,
   },
 ];
 
 const heroSlides = [
   {
-    image: '/images/flight-wing.jpg',
-    caption: 'Flights above the clouds',
+    image: '/images/private-jet.jpg',
+    caption: 'Private jet charter',
   },
   {
     image: '/images/airport-aircraft.jpg',
@@ -99,10 +98,13 @@ const heroSlides = [
     image: '/images/cargo-port.jpg',
     caption: 'Freight moving worldwide',
   },
+  {
+    image: '/images/cargo-port.jpg',
+    caption: 'B2B industrial supplies',
+  },
 ];
 
 export function Home() {
-  const [flightRegion, setFlightRegion] = useState<LiveFlightRegionId>('accra');
   const navigate = useNavigate();
   const [activeHeroSlide, setActiveHeroSlide] = useState(0);
   const [slideshowPaused, setSlideshowPaused] = useState(false);
@@ -116,11 +118,6 @@ export function Home() {
 
     return () => window.clearInterval(timer);
   }, [activeHeroSlide, slideshowPaused]);
-
-  const handleSearch = (e: React.FormEvent) => {
-    e.preventDefault();
-    navigate(`/flights?region=${flightRegion}`);
-  };
 
   return (
     <div className="min-h-screen bg-gray-50">
@@ -156,34 +153,16 @@ export function Home() {
               <span className="block text-brand-200">Arrange the details.</span>
             </h1>
             <p className="max-w-2xl text-base leading-7 text-white/80 sm:text-lg">
-              Track aircraft currently transmitting near selected airports, and explore vehicles, private charters, airport pickups, and freight services.
+              Explore vehicles, private charters, airport pickups, and freight services across Ghana.
             </p>
-            <form onSubmit={handleSearch} className="mt-9 max-w-2xl rounded-3xl border border-white/30 bg-white p-3 text-gray-900 shadow-2xl shadow-slate-950/30 sm:p-4">
-              <div className="grid grid-cols-1 gap-3 sm:grid-cols-[1fr_auto] sm:items-end">
-                <div className="px-2 pt-1">
-                  <label className="mb-1.5 block text-xs font-semibold uppercase tracking-wider text-gray-500" htmlFor="home-flight-region">Track flights near</label>
-                  <select
-                    id="home-flight-region"
-                    value={flightRegion}
-                    onChange={(event) => {
-                      if (isLiveFlightRegionId(event.target.value)) setFlightRegion(event.target.value);
-                    }}
-                    className="w-full rounded-xl border border-transparent bg-gray-50 px-3 py-3 text-sm text-gray-900 focus:border-brand-500 focus:bg-white focus:outline-none focus:ring-2 focus:ring-brand-100"
-                  >
-                    {liveFlightRegions.map((region) => <option key={region.id} value={region.id}>{region.label}</option>)}
-                  </select>
-                </div>
-                <button
-                  type="submit"
-                  className="flex min-h-12 items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
-                >
-                  View live flights <ArrowRight className="h-4 w-4" />
-                </button>
-              </div>
-              <p className="px-2 pt-3 text-xs leading-5 text-gray-500">
-                Live aircraft signals only; this does not search future schedules or tickets.
-              </p>
-            </form>
+            <div className="mt-9 max-w-2xl">
+              <Link
+                to="/jets"
+                className="inline-flex items-center justify-center gap-2 rounded-xl bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition-colors hover:bg-brand-800 focus:outline-none focus:ring-2 focus:ring-brand-500 focus:ring-offset-2"
+              >
+                Explore private jets <ArrowRight className="h-4 w-4" />
+              </Link>
+            </div>
           </div>
         </div>
         <div className="absolute bottom-5 left-4 z-20 text-xs font-medium text-white/80 sm:bottom-8 sm:left-8">
@@ -307,12 +286,9 @@ export function Home() {
         <div className="mx-auto grid max-w-7xl overflow-hidden rounded-3xl bg-slate-950 text-white shadow-xl md:grid-cols-2">
           <div className="p-7 sm:p-10 lg:p-14">
             <p className="mb-3 text-xs font-semibold uppercase tracking-[0.18em] text-brand-300">Good to know</p>
-            <h2 className="text-3xl font-bold leading-tight text-white">Understand what the live data shows</h2>
+            <h2 className="text-3xl font-bold leading-tight text-white">Explore our travel &amp; transport services</h2>
             <p className="mt-4 text-sm leading-7 text-white/75">
-              Aircraft broadcasts and provider coverage vary by location. A missing aircraft signal does not confirm that no flights are operating.
-            </p>
-            <p className="mt-3 text-sm leading-7 text-white/75">
-              The aircraft tracker shows position signals only. Use flight search for provider-returned offers; it does not reserve seats or complete airline bookings.
+              Each service has its own availability and booking process. Browse the options and follow the steps provided for each service.
             </p>
             <Link to="/faq" className="mt-7 inline-flex items-center gap-2 rounded-xl bg-white px-5 py-3 text-sm font-semibold text-slate-900 transition hover:bg-brand-50">
               Read frequently asked questions <ArrowRight className="h-4 w-4" />

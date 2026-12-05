@@ -1,7 +1,7 @@
 import { Link, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
 import { useAuth } from '../context/AuthContext';
-import { Menu, X, Plane, Helicopter, Car, LogOut, Briefcase, User, Truck, Shield, Download, MonitorSmartphone } from 'lucide-react';
+import { Menu, X, Plane, Helicopter, Car, LogOut, Briefcase, User, Truck, Shield, Download, MonitorSmartphone, Package } from 'lucide-react';
 
 interface BeforeInstallPromptEvent extends Event {
   readonly platforms: string[];
@@ -10,12 +10,12 @@ interface BeforeInstallPromptEvent extends Event {
 }
 
 const navItems = [
-  { label: 'Live Flights', href: '/flights', icon: Plane },
   { label: 'Private Jets', href: '/jets', icon: Helicopter },
   { label: 'Helicopters', href: '/helicopters', icon: Helicopter },
   { label: 'Vehicles', href: '/vehicles', icon: Car },
   { label: 'Freight & Cargo', href: '/freight', icon: Truck },
   { label: 'Airport Pickups', href: '/pickups', icon: Car },
+  { label: 'B2B Shop', href: '/b2b-shop', icon: Package },
 ];
 
 export function Navbar() {
@@ -25,11 +25,15 @@ export function Navbar() {
   const [deferredPrompt, setDeferredPrompt] = useState<BeforeInstallPromptEvent | null>(null);
   const [showInstallButton, setShowInstallButton] = useState(false);
   const [isInstalled, setIsInstalled] = useState(false);
+  const [isDev, setIsDev] = useState(false);
 
   useEffect(() => {
     const isStandalone = window.matchMedia('(display-mode: standalone)').matches;
     const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
     const isInWebAppiOS = (window.navigator as any).standalone === true;
+    const isLocalhost = window.location.hostname === 'localhost' || window.location.hostname === '127.0.0.1';
+
+    setIsDev(isLocalhost);
 
     if (isStandalone || isInWebAppiOS) {
       setIsInstalled(true);
@@ -58,14 +62,19 @@ export function Navbar() {
   }, []);
 
   const handleInstall = async () => {
-    if (!deferredPrompt) return;
+    if (!deferredPrompt && !isDev) return;
 
-    deferredPrompt.prompt();
-    const { outcome } = await deferredPrompt.userChoice;
+    if (deferredPrompt) {
+      deferredPrompt.prompt();
+      const { outcome } = await deferredPrompt.userChoice;
 
-    if (outcome === 'accepted') {
-      setShowInstallButton(false);
-      setDeferredPrompt(null);
+      if (outcome === 'accepted') {
+        setShowInstallButton(false);
+        setDeferredPrompt(null);
+      }
+    } else if (isDev) {
+      // Development mode: show manual install instructions
+      alert('To install on localhost:\n\n1. Open Chrome DevTools (F12)\n2. Go to Application tab → Manifest\n3. Click "Add to home screen" or use the browser menu\n\nOn mobile: Use browser menu → "Add to Home Screen"');
     }
   };
 
@@ -129,7 +138,7 @@ export function Navbar() {
                   </Link>
                 </>
               )}
-              {!isInstalled && showInstallButton && deferredPrompt && (
+              {!isInstalled && (showInstallButton || isDev) && (
                 <button
                   onClick={handleInstall}
                   className="flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95"
@@ -185,13 +194,13 @@ export function Navbar() {
                 <Shield className="h-5 w-5 text-brand-700" /> Admin dashboard
               </Link>
             )}
-            {!isInstalled && showInstallButton && deferredPrompt && (
+            {!isInstalled && (showInstallButton || isDev) && (
               <button
                 onClick={() => { handleInstall(); setOpen(false); }}
                 className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-white bg-brand-700 transition-colors hover:bg-brand-800"
               >
-                <Download className="h-5 w-5 text-brand-700" />
-                <MonitorSmartphone className="h-5 w-5 text-brand-700" />
+                <Download className="h-5 w-5 text-white" />
+                <MonitorSmartphone className="h-5 w-5 text-white" />
                 <span>Install App</span>
               </button>
             )}
