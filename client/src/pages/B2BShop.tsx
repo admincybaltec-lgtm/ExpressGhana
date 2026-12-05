@@ -64,7 +64,7 @@ export function B2BShop() {
     }
   };
 
-  const fetchProducts = async () => {
+  const fetchProducts = async (pageOverride?: number) => {
     setLoading(true);
     try {
       const params: Record<string, string> = {};
@@ -72,7 +72,7 @@ export function B2BShop() {
       if (filters.search) params.search = filters.search;
       if (filters.minPrice) params.minPrice = filters.minPrice;
       if (filters.maxPrice) params.maxPrice = filters.maxPrice;
-      params.page = String(filters.page);
+      params.page = String(pageOverride ?? filters.page);
       params.limit = '20';
       const res = await api.get('/products', { params });
       setProducts(res.data.products);
@@ -87,12 +87,19 @@ export function B2BShop() {
     }
   };
 
+  const handlePageChange = (page: number) => {
+    setFilters(prev => ({ ...prev, page }));
+    fetchProducts(page);
+  };
+
   const handleFilterChange = (key: string, value: string) => {
     setFilters(prev => ({ ...prev, [key]: value, page: 1 }));
   };
 
   const handlePageChange = (page: number) => {
     setFilters(prev => ({ ...prev, page }));
+    // trigger fetch after state update via effect not available; call directly
+    fetchProducts();
   };
 
   const handleSearch = (e: React.FormEvent) => {
