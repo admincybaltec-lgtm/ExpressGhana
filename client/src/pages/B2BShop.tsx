@@ -41,6 +41,8 @@ const ALL_CATEGORIES = [
 // in component, replace categories usage:
 // render ALL_CATEGORIES grid
 
+import { SEO } from '../components/SEO';
+
 export function B2BShop() {
   const [products, setProducts] = useState<Product[]>([]);
   const [categories, setCategories] = useState<ProductCategory[]>([]);
@@ -64,15 +66,20 @@ export function B2BShop() {
     }
   };
 
-  const fetchProducts = async (pageOverride?: number) => {
+  const fetchProducts = async (overrides?: { category?: string; search?: string; minPrice?: string; maxPrice?: string; page?: number }) => {
     setLoading(true);
     try {
+      const cat = overrides?.category ?? filters.category;
+      const sch = overrides?.search ?? filters.search;
+      const minP = overrides?.minPrice ?? filters.minPrice;
+      const maxP = overrides?.maxPrice ?? filters.maxPrice;
+      const pg = overrides?.page ?? filters.page;
       const params: Record<string, string> = {};
-      if (filters.category) params.category = filters.category;
-      if (filters.search) params.search = filters.search;
-      if (filters.minPrice) params.minPrice = filters.minPrice;
-      if (filters.maxPrice) params.maxPrice = filters.maxPrice;
-      params.page = String(pageOverride ?? filters.page);
+      if (cat) params.category = cat;
+      if (sch) params.search = sch;
+      if (minP) params.minPrice = minP;
+      if (maxP) params.maxPrice = maxP;
+      params.page = String(pg);
       params.limit = '20';
       const res = await api.get('/products', { params });
       setProducts(res.data.products);
@@ -87,23 +94,27 @@ export function B2BShop() {
     }
   };
 
-  const handlePageChange = (page: number) => {
-    setFilters(prev => ({ ...prev, page }));
-    fetchProducts(page);
+  const handleFilterChange = (key: string, value: string) => {
+    const newFilters = { ...filters, [key]: value, page: 1 };
+    setFilters(newFilters);
+    fetchProducts({ category: newFilters.category, search: newFilters.search, minPrice: newFilters.minPrice, maxPrice: newFilters.maxPrice, page: 1 });
   };
 
-  const handleFilterChange = (key: string, value: string) => {
-    setFilters(prev => ({ ...prev, [key]: value, page: 1 }));
+  const handlePageChange = (page: number) => {
+    setFilters(prev => ({ ...prev, page }));
+    fetchProducts({ page });
   };
 
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setFilters(prev => ({ ...prev, search, page: 1 }));
-    fetchProducts();
+    fetchProducts({ search, page: 1 });
   };
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO title="B2B Marketplace | Express Ghana" description="Source products from verified suppliers across all industries." />
+      <div className="min-h-screen bg-gray-50">
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white">
         <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url(/images/b2b.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
@@ -228,7 +239,7 @@ export function B2BShop() {
             <div className="grid grid-cols-1 gap-6 md:grid-cols-2 xl:grid-cols-3">
               {products.map((product) => {
                 const Icon = CATEGORY_ICONS[product.category] || Package;
-                return (
+  return (
                   <Card key={product.id} className="card-hover overflow-hidden flex flex-col h-full">
                     <div className="relative h-48 overflow-hidden bg-gray-100">
                       {product.images ? (
@@ -290,5 +301,6 @@ export function B2BShop() {
         </div>
       </section>
     </div>
+    </>
   );
 }

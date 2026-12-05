@@ -1,4 +1,5 @@
 import { Link, useNavigate } from 'react-router-dom';
+import { SEO } from '../components/SEO';
 import { useEffect, useState } from 'react';
 import {
   Helicopter, Car, Package, MapPin, Phone, Mail,
@@ -120,7 +121,9 @@ export function Home() {
   }, [activeHeroSlide, slideshowPaused]);
 
   return (
-    <div className="min-h-screen bg-gray-50">
+    <>
+      <SEO title="Express Ghana | Flights, Cargo, Freight, Helicopter, Car, Truck & Bus Rental" description="Flights, Cargo, Freight, Helicopter, Car, Truck & Bus Rental" />
+      <div className="min-h-screen bg-gray-50">
       <section
         className="relative isolate min-h-[620px] overflow-hidden bg-slate-950 px-4 pb-28 pt-20 text-white sm:pt-24 lg:min-h-[680px]"
         aria-label="Featured travel images"
@@ -323,5 +326,6 @@ export function Home() {
         </div>
       </section>
     </div>
+    </>
   );
 }

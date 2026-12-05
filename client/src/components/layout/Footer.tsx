@@ -6,7 +6,6 @@ const footerLinks = [
     title: 'Company',
     items: [
       { label: 'About Us', href: '/about' },
-      { label: 'Help Center', href: '/help' },
       { label: 'Terms of Service', href: '/terms' },
       { label: 'Privacy Policy', href: '/privacy' },
       { label: 'Careers', href: '/careers' },
