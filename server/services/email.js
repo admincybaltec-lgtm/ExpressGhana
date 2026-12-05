@@ -25,7 +25,7 @@ const transporter = createTransporter();
 const FROM_EMAIL = process.env.FROM_EMAIL || 'noreply@expressghana.com';
 const FROM_NAME = process.env.FROM_NAME || 'Express Ghana';
 const CLIENT_URL = process.env.CLIENT_URL || 'http://localhost:5173';
-const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'info.exportghana@gmail.com';
+const ADMIN_EMAIL = process.env.ADMIN_EMAIL || 'admin.cybaltec@gmail.com';
 
 async function sendMail({ to, subject, html, text }) {
   const mailOptions = {
