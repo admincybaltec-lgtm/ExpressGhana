@@ -161,19 +161,21 @@ export function B2BShop() {
           <h2 className="text-2xl font-bold text-gray-900">Discover a vast array of offerings</h2>
           <Link to="/b2b-shop" className="text-blue-600 font-medium flex items-center gap-1 hover:underline">View all <ChevronRight className="h-4 w-4" /></Link>
         </div>
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-8 gap-4">
-          {TOP_CATEGORIES.map((c) => (
+        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+          {categories.length > 0 ? categories.map((cat) => (
             <button
-              key={c.name}
-              onClick={() => { handleFilterChange('category', c.name.toLowerCase().replace(/ & /g, '_').replace(/ /g, '_')); }}
+              key={cat.value}
+              onClick={() => handleFilterChange('category', cat.value)}
               className="group flex flex-col items-center gap-2 p-4 rounded-xl bg-white border border-gray-100 hover:border-blue-300 hover:shadow-md transition-all"
             >
               <div className="h-12 w-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
-                <c.icon className="h-6 w-6" />
+                <Package className="h-6 w-6" />
               </div>
-              <span className="text-xs font-medium text-gray-700 text-center">{c.name}</span>
+              <span className="text-xs font-medium text-gray-700 text-center">{cat.label}</span>
             </button>
-          ))}
+          )) : (
+            <div className="col-span-full text-center text-gray-500 py-8">Loading categories...</div>
+          )}
         </div>
       </section>
 
