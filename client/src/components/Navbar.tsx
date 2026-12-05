@@ -62,19 +62,15 @@ export function Navbar() {
   }, []);
 
   const handleInstall = async () => {
-    if (!deferredPrompt && !isDev) return;
-
     if (deferredPrompt) {
       deferredPrompt.prompt();
       const { outcome } = await deferredPrompt.userChoice;
-
       if (outcome === 'accepted') {
         setShowInstallButton(false);
         setDeferredPrompt(null);
       }
-    } else if (isDev) {
-      // Development mode: show manual install instructions
-      alert('To install on localhost:\n\n1. Open Chrome DevTools (F12)\n2. Go to Application tab → Manifest\n3. Click "Add to home screen" or use the browser menu\n\nOn mobile: Use browser menu → "Add to Home Screen"');
+    } else {
+      alert('To install Express Ghana:\n\nDesktop (Chrome/Edge): Click the install icon in the address bar, or use browser menu → "Install app".\n\nMobile (Android): Browser menu → "Add to Home Screen".\n\niOS: Share button → "Add to Home Screen".');
     }
   };
 
@@ -138,7 +134,7 @@ export function Navbar() {
                   </Link>
                 </>
               )}
-              {!isInstalled && (showInstallButton || isDev) && (
+              {!isInstalled && (
                 <button
                   onClick={handleInstall}
                   className="flex items-center gap-2 rounded-full bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95"
@@ -194,7 +190,7 @@ export function Navbar() {
                 <Shield className="h-5 w-5 text-brand-700" /> Admin dashboard
               </Link>
             )}
-            {!isInstalled && (showInstallButton || isDev) && (
+            {!isInstalled && (
               <button
                 onClick={() => { handleInstall(); setOpen(false); }}
                 className="flex w-full items-center gap-3 rounded-xl px-4 py-3 text-left text-sm font-medium text-white bg-brand-700 transition-colors hover:bg-brand-800"
