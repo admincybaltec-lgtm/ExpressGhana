@@ -34,7 +34,7 @@ app.use('/api/helicopters', require('./routes/helicopters'));
 app.use('/api/helicopter-bookings', require('./routes/helicopterBookings'));
 app.use('/api/vehicles', require('./routes/vehicles'));
 app.use('/api/vehicle-bookings', require('./routes/vehicleBookings'));
-app.use('/api/products', require('./routes/products'));
+app.use('/api/payments', require('./routes/payments'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/users', require('./routes/users'));
 
