@@ -106,7 +106,7 @@ export function B2BShop() {
     <div className="min-h-screen bg-gray-50">
       {/* Hero */}
       <section className="relative overflow-hidden bg-gradient-to-br from-blue-900 via-blue-800 to-indigo-900 text-white">
-        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url(/images/cargo-port.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
+        <div className="absolute inset-0 opacity-20" style={{ backgroundImage: 'url(/images/b2b.jpg)', backgroundSize: 'cover', backgroundPosition: 'center' }} />
         <div className="relative mx-auto max-w-7xl px-4 py-16 sm:py-24">
           <div className="max-w-3xl">
             <h1 className="text-4xl sm:text-5xl font-extrabold tracking-tight mb-4">GO SMART SOURCING</h1>
