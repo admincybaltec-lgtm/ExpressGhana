@@ -90,5 +90,6 @@ export function Footer() {
           <a href="mailto:admin.cybaltec@gmail.com?subject=Custom%20Charter%20Request" className="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95">Request Custom Charter</a>
         </div>
       </div>
+    </footer>
   );
 }
