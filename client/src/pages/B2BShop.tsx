@@ -233,7 +233,7 @@ export function B2BShop() {
                   <Card key={product.id} className="card-hover overflow-hidden flex flex-col h-full">
                     <div className="relative h-48 overflow-hidden bg-gray-100">
                       {product.images ? (
-                        <img src={product.images.split(',')[0]} alt={product.name} loading="lazy" className="h-full w-full object-cover" />
+                        <img src={encodeURI(product.images.split(',')[0])} alt={product.name} loading="lazy" className="h-full w-full object-cover" />
                       ) : (
                         <div className="flex h-full w-full items-center justify-center"><Icon className="h-16 w-16 text-gray-300" /></div>
                       )}

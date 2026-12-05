@@ -51,7 +51,7 @@ const services = [
     title: 'B2B Shop',
     desc: 'Aviation parts, ground equipment, safety gear, and industrial supplies.',
     href: '/b2b-shop',
-    image: '/images/cargo-port.jpg',
+    image: '/images/b2b.jpg',
     alt: 'Industrial warehouse with equipment',
   },
 ];
