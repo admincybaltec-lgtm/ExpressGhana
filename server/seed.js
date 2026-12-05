@@ -274,7 +274,8 @@ async function seed() {
   process.exit(0);
 }
 
-seed().catch((err) => {
-  console.error('Seed error:', err);
-  process.exit(1);
-});
+if (require.main === module) {
+  seed().then(() => { console.log('Database seeded successfully.'); process.exit(0); }).catch((err) => { console.error('Seed error:', err); process.exit(1); });
+} else {
+  module.exports = { seed };
+}

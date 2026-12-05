@@ -40,6 +40,11 @@ app.use('/api/users', require('./routes/users'));
 
 const server = init().then(async () => {
   try {
+    const { seed } = require('./seed');
+    await seed();
+    console.log('Seeded catalog');
+  } catch (e) { console.error('Seed failed', e); }
+  try {
     const { importAll } = require('./import-categories');
     await importAll();
     console.log('Imported category products');
