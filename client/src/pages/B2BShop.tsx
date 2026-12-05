@@ -96,12 +96,6 @@ export function B2BShop() {
     setFilters(prev => ({ ...prev, [key]: value, page: 1 }));
   };
 
-  const handlePageChange = (page: number) => {
-    setFilters(prev => ({ ...prev, page }));
-    // trigger fetch after state update via effect not available; call directly
-    fetchProducts();
-  };
-
   const handleSearch = (e: React.FormEvent) => {
     e.preventDefault();
     setFilters(prev => ({ ...prev, search, page: 1 }));
