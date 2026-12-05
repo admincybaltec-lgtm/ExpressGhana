@@ -7,7 +7,11 @@ const router = express.Router();
 
 const PRODUCT_CATEGORIES = [
   'agriculture_food',
+  'food_beverages',
+  'drinks',
   'apparel_accessories',
+  'clothing',
+  'shoes',
   'arts_crafts',
   'auto_parts_accessories',
   'bags_cases_boxes',
@@ -18,6 +22,8 @@ const PRODUCT_CATEGORIES = [
   'electrical_electronics',
   'furniture',
   'health_medicine',
+  'cosmetics',
+  'jewelry',
   'industrial_equipment',
   'instruments_meters',
   'light_industry',
