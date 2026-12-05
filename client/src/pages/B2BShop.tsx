@@ -29,16 +29,19 @@ const CATEGORY_LABELS: Record<string, string> = {
   other: 'Other',
 };
 
-const TOP_CATEGORIES = [
-  { name: 'Aviation Parts', icon: Package },
-  { name: 'Ground Equipment', icon: Truck },
-  { name: 'Safety Gear', icon: Shield },
-  { name: 'Tools & Hardware', icon: Wrench },
-  { name: 'Electronics', icon: Zap },
-  { name: 'Fuel & Oil', icon: Droplets },
-  { name: 'Consumables', icon: Box },
-  { name: 'Industrial Machinery', icon: Package },
+const ALL_CATEGORIES = [
+  'Agriculture & Food','Food & Beverages','Drinks','Apparel & Accessories','Clothing','Shoes',
+  'Arts & Crafts','Auto Parts & Accessories','Bags, Cases & Boxes','Chemicals','Computer Products',
+  'Construction & Decoration','Consumer Electronics','Electrical & Electronics','Furniture',
+  'Health & Medicine','Cosmetics','Jewelry','Industrial Equipment','Instruments & Meters',
+  'Light Industry','Lights & Lighting','Machinery','Metallurgy, Mineral & Energy','Office Supplies',
+  'Packaging & Printing','Security & Protection','Service','Sporting Goods','Textile',
+  'Tools & Hardware','Toys','Transportation','Aviation Parts','Ground Equipment','Safety Gear',
+  'Consumables','Fuel & Oil','Other'
 ];
+
+// in component, replace categories usage:
+// render ALL_CATEGORIES grid
 
 export function B2BShop() {
   const [products, setProducts] = useState<Product[]>([]);
@@ -162,20 +165,18 @@ export function B2BShop() {
           <Link to="/b2b-shop" className="text-blue-600 font-medium flex items-center gap-1 hover:underline">View all <ChevronRight className="h-4 w-4" /></Link>
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-          {categories.length > 0 ? categories.map((cat) => (
+          {ALL_CATEGORIES.map((name) => (
             <button
-              key={cat.value}
-              onClick={() => handleFilterChange('category', cat.value)}
+              key={name}
+              onClick={() => handleFilterChange('category', name.toLowerCase().replace(/[, &]/g, '_').replace(/ /g, '_').replace(/_+/g, '_'))}
               className="group flex flex-col items-center gap-2 p-4 rounded-xl bg-white border border-gray-100 hover:border-blue-300 hover:shadow-md transition-all"
             >
               <div className="h-12 w-12 rounded-full bg-blue-50 text-blue-700 flex items-center justify-center group-hover:bg-blue-600 group-hover:text-white transition-colors">
                 <Package className="h-6 w-6" />
               </div>
-              <span className="text-xs font-medium text-gray-700 text-center">{cat.label}</span>
+              <span className="text-xs font-medium text-gray-700 text-center">{name}</span>
             </button>
-          )) : (
-            <div className="col-span-full text-center text-gray-500 py-8">Loading categories...</div>
-          )}
+          ))}
         </div>
       </section>
 
