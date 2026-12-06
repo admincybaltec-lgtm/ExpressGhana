@@ -78,6 +78,24 @@ const steps = [
   },
 ];
 
+const adSlides = [
+  'WhatsApp Image 2026-12-06 at 02.38.08.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.08 (1).jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.09.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.09 (1).jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.10.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.11.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.11 (1).jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.12.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.13.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.13 (1).jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.14.jpeg',
+  'WhatsApp Image 2026-12-06 at 02.38.14 (1).jpeg',
+].map((name) => ({
+  image: '/ads/' + encodeURIComponent(name),
+  caption: 'Happy anniversary 7 years of moving Ghana for we appreciate you for moving for you to Africa 🌍 for seven you you have made Africa proud God son of Howard',
+}));
+
 const heroSlides = [
   {
     image: '/images/private-jet.jpg',
@@ -103,6 +121,7 @@ const heroSlides = [
     image: '/images/cargo-port.jpg',
     caption: 'B2B industrial supplies',
   },
+  ...adSlides,
 ];
 
 export function Home() {
