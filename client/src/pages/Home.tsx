@@ -334,8 +334,8 @@ export function Home() {
             <a href="tel:0597652321" className="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
               <Phone className="h-4 w-4" /> 0597652321
             </a>
-            <a href="mailto:info.exportghana@gmail.com" className="mt-2 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
-              <Mail className="h-4 w-4" /> info.exportghana@gmail.com
+            <a href="mailto:app.cybaltec@gmail.com" className="mt-2 flex items-center gap-2 text-sm font-semibold text-brand-700 hover:text-brand-900">
+              <Mail className="h-4 w-4" /> app.cybaltec@gmail.com
             </a>
           </div>
           <div className="flex flex-wrap gap-3">
@@ -348,3 +348,4 @@ export function Home() {
     </>
   );
 }
+

@@ -36,7 +36,7 @@ services:
       
       # Optional integrations - configure in Render dashboard after deploy
   - key: ADMIN_EMAIL
-    value: "admin.cybaltec@gmail.com"
+    value: "app.cybaltec@gmail.com"
   - key: PAYSTACK_SECRET_KEY
     value: ""
   - key: PAYSTACK_PUBLIC_KEY

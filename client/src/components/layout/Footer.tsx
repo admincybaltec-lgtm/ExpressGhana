@@ -45,10 +45,10 @@ export function Footer() {
                 <Phone className="h-4 w-4 shrink-0 text-brand-300" /> 0597652321
               </a>
               <a
-                href="mailto:info.exportghana@gmail.com"
+                href="mailto:app.cybaltec@gmail.com"
                 className="inline-flex items-center gap-2 text-sm text-slate-400 transition hover:text-white"
               >
-                <Mail className="h-4 w-4 shrink-0 text-brand-300" /> info.exportghana@gmail.com
+                <Mail className="h-4 w-4 shrink-0 text-brand-300" /> app.cybaltec@gmail.com
               </a>
             </div>
           </div>
@@ -86,9 +86,10 @@ export function Footer() {
       <div className="border-t border-slate-800 bg-slate-900">
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
           <p className="text-sm text-slate-300">Need a jet not listed? Request a custom charter.</p>
-          <a href="mailto:admin.cybaltec@gmail.com?subject=Custom%20Charter%20Request" className="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95">Request Custom Charter</a>
+          <a href="mailto:app.cybaltec@gmail.com?subject=Custom%20Charter%20Request" className="rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md transition-colors hover:bg-brand-800 active:scale-95">Request Custom Charter</a>
         </div>
       </div>
     </footer>
   );
 }
+

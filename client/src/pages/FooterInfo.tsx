@@ -54,7 +54,7 @@ const pageContent: Record<FooterPage, { title: string; description: string; deta
   contact: {
     title: 'Contact Us',
     description: 'Get in touch with the Express Ghana team.',
-    details: ['For general enquiries, email info.exportghana@gmail.com.'],
+    details: ['For general enquiries, email app.cybaltec@gmail.com.'],
   },
   support: {
     title: 'Booking Support',
@@ -112,7 +112,7 @@ const faqItems = [
   },
   {
     question: 'How do I contact the team?',
-    answer: 'Call 0597652321 or email info.exportghana@gmail.com. The office location is Airport bypass road.',
+    answer: 'Call 0597652321 or email app.cybaltec@gmail.com. The office location is Airport bypass road.',
   },
 ];
 
@@ -194,7 +194,7 @@ const policySections: Record<'terms' | 'privacy', PolicySection[]> = {
     {
       heading: '4. Retention and your requests',
       paragraphs: [
-        'A specific data-retention schedule and formal privacy-request process have not been provided for this website. Contact info.exportghana@gmail.com to ask about access, correction, or deletion of your information. Requests may be subject to applicable record-keeping requirements.',
+        'A specific data-retention schedule and formal privacy-request process have not been provided for this website. Contact app.cybaltec@gmail.com to ask about access, correction, or deletion of your information. Requests may be subject to applicable record-keeping requirements.',
       ],
     },
     {
@@ -434,7 +434,7 @@ function CareersContent() {
           For future opportunities, email a short introduction and the role you are interested in. Include a CV or portfolio only if it is relevant to your enquiry.
         </p>
         <a
-          href="mailto:info.exportghana@gmail.com?subject=Careers%20enquiry"
+          href="mailto:app.cybaltec@gmail.com?subject=Careers%20enquiry"
           className="mt-5 inline-flex items-center rounded-xl bg-brand-600 px-5 py-3 text-sm font-semibold text-white transition hover:bg-brand-700"
         >
           <Mail className="mr-2 h-4 w-4" />
@@ -495,7 +495,7 @@ export function FooterInfoPage({ page }: { page: FooterPage }) {
     ].join('\n');
     const subject = `Website enquiry: ${contactForm.subject}`;
 
-    window.location.href = `mailto:info.exportghana@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    window.location.href = `mailto:app.cybaltec@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
   };
 
   return (
@@ -532,8 +532,8 @@ export function FooterInfoPage({ page }: { page: FooterPage }) {
                     <Mail className="h-4 w-4 text-brand-600" />
                     Email
                   </div>
-                  <a className="break-all text-sm text-brand-700 hover:underline" href="mailto:info.exportghana@gmail.com">
-                    info.exportghana@gmail.com
+                  <a className="break-all text-sm text-brand-700 hover:underline" href="mailto:app.cybaltec@gmail.com">
+                    app.cybaltec@gmail.com
                   </a>
                 </div>
               </div>
@@ -680,7 +680,7 @@ export function FooterInfoPage({ page }: { page: FooterPage }) {
           {page !== 'contact' && (
             <div className="mt-8 flex flex-wrap gap-3">
               <a
-                href="mailto:info.exportghana@gmail.com"
+                href="mailto:app.cybaltec@gmail.com"
                 className="inline-flex items-center justify-center rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition-all hover:bg-brand-700"
               >
                 <Mail className="mr-2 h-4 w-4" />
@@ -694,3 +694,4 @@ export function FooterInfoPage({ page }: { page: FooterPage }) {
     </div>
   );
 }
+
