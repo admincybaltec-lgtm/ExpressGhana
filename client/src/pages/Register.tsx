@@ -6,6 +6,7 @@ import api from '../api/api';
 export function Register() {
   const [name, setName] = useState('');
   const [email, setEmail] = useState('');
+  const [country, setCountry] = useState('');
   const [password, setPassword] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
@@ -17,7 +18,7 @@ export function Register() {
     setError('');
     setLoading(true);
     try {
-      const res = await api.post('/auth/register', { name, email, password });
+       const res = await api.post('/auth/register', { name, email, password, country });
       login(res.data.token, res.data.user);
       navigate('/');
     } catch (err: any) {
@@ -61,6 +62,17 @@ export function Register() {
               placeholder="you@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="label">Country</label>
+            <input
+              type="text"
+              required
+              className="input"
+              placeholder="Ghana"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
             />
           </div>
           <div>

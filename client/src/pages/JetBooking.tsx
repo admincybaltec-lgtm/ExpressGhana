@@ -7,7 +7,7 @@ import { formatCurrency } from '../lib/utils';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardContent, CardFooter } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
-import { PageHeader } from '../components/layout/PageHeader';
+import { PaymentModal } from '../components/PaymentModal';
 
 export function JetBooking() {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +15,7 @@ export function JetBooking() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [showPayment, setShowPayment] = useState(false);
   const { user } = useAuth();
 
   const [form, setForm] = useState({
@@ -54,6 +55,7 @@ export function JetBooking() {
         passenger_count: Number(form.passenger_count),
       });
       setSuccess(true);
+      setShowPayment(true);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Charter request failed. Please try again.');
     }
@@ -283,6 +285,7 @@ export function JetBooking() {
           </Card>
         </div>
       )}
+      <PaymentModal open={showPayment} onClose={() => setShowPayment(false)} />
     </div>
   );
 }

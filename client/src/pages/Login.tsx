@@ -7,6 +7,7 @@ import { formatCurrency } from '../lib/utils';
 export function Login() {
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
+  const [country, setCountry] = useState('');
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
   const { login } = useAuth();
@@ -50,6 +51,16 @@ export function Login() {
               placeholder="you@email.com"
               value={email}
               onChange={(e) => setEmail(e.target.value)}
+            />
+          </div>
+          <div>
+            <label className="label">Country</label>
+            <input
+              type="text"
+              className="input"
+              placeholder="Ghana"
+              value={country}
+              onChange={(e) => setCountry(e.target.value)}
             />
           </div>
           <div>

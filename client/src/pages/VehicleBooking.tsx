@@ -7,7 +7,7 @@ import { formatCurrency } from '../lib/utils';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardContent, CardFooter } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
-import { PageHeader } from '../components/layout/PageHeader';
+import { PaymentModal } from '../components/PaymentModal';
 
 const VEHICLE_TYPE_ICONS: Record<string, any> = {
   car: Car,
@@ -22,6 +22,7 @@ export function VehicleBooking() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [showPayment, setShowPayment] = useState(false);
 
   const [form, setForm] = useState({
     pickup_location: '',
@@ -60,6 +61,7 @@ export function VehicleBooking() {
         passenger_count: Number(form.passenger_count),
       });
       setSuccess(true);
+      setShowPayment(true);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Booking failed. Please try again.');
     }
@@ -273,6 +275,7 @@ export function VehicleBooking() {
           </Card>
         </div>
       )}
+      <PaymentModal open={showPayment} onClose={() => setShowPayment(false)} />
     </div>
   );
 }

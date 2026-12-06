@@ -7,7 +7,7 @@ import { formatCurrency } from '../lib/utils';
 import { Button } from '../components/ui/Button';
 import { Card, CardHeader, CardContent, CardFooter } from '../components/ui/Card';
 import { Input } from '../components/ui/Input';
-import { PageHeader } from '../components/layout/PageHeader';
+import { PaymentModal } from '../components/PaymentModal';
 
 export function HelicopterBooking() {
   const { id } = useParams<{ id: string }>();
@@ -15,6 +15,7 @@ export function HelicopterBooking() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
   const [success, setSuccess] = useState(false);
+  const [showPayment, setShowPayment] = useState(false);
 
   const [form, setForm] = useState({
     pickup_location: '',
@@ -52,6 +53,7 @@ export function HelicopterBooking() {
         passenger_count: Number(form.passenger_count),
       });
       setSuccess(true);
+      setShowPayment(true);
     } catch (err: any) {
       setError(err.response?.data?.error || 'Booking failed. Please try again.');
     }
@@ -261,6 +263,7 @@ export function HelicopterBooking() {
           </Card>
         </div>
       )}
+      <PaymentModal open={showPayment} onClose={() => setShowPayment(false)} />
     </div>
   );
 }
