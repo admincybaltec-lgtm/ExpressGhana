@@ -46,7 +46,7 @@ services:
       - key: FROM_NAME
         value: "Express Ghana"
       - key: FROM_EMAIL
-        value: ""
+        value: "app.cybaltec@gmail.com"
       - key: SMTP_HOST
         value: ""
       - key: SMTP_PORT
