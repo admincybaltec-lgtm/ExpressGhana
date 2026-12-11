@@ -12,7 +12,7 @@ const slides = [
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-08.jpg', title: '7 Years of Growth', text: 'Expanding Horizons Across Ghana' },
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-09.jpg', title: '7 Years of Trust', text: 'Built on Reliability and Care' },
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-10.jpg', title: '7 Years of Innovation', text: 'Always Improving, Always Evolving' },
-  { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-11.jpg', title: '7 Years in Motion', text: 'Watch Our Journey' },
+  { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-11.jpg', title: 'in loving memory', text: 'in loving memory' },
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-12.jpg', title: 'Happy 2nd Birthday!', text: 'January 2nd — Our Little Star Turns 2!' },
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-13.jpg', title: 'Birthday Memories', text: 'Celebrating Two Years of Joy' },
   { img: 'https://res.cloudinary.com/vouoy59f/image/upload/slides/anniv-14.jpg', title: '7 Years — And Just Getting Started', text: '50,000+ Bookings. Join the Journey.' },
