@@ -44,7 +44,7 @@ export default function AnniversarySlideshow() {
   return (
     <div className="fixed bottom-4 right-4 z-50 w-80 overflow-hidden rounded-xl bg-white shadow-2xl">
       <div className="relative">
-        <img src={s.img} alt={s.title} className="h-44 w-full object-cover" />
+        <img src={s.img} alt={s.title} className="h-44 w-full object-cover object-top" />
         <button onClick={() => setOpen(false)} className="absolute right-2 top-2 rounded-full bg-black/60 p-1 text-white hover:bg-black">
           <X size={16} />
         </button>
