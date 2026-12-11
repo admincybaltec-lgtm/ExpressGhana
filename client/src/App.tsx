@@ -22,6 +22,7 @@ import { Admin } from './pages/Admin';
 import { FooterInfoPage } from './pages/FooterInfo';
 import { B2BShop } from './pages/B2BShop';
 import { ProductDetail } from './pages/ProductDetail';
+import AnniversarySlideshow from './slide/AnniversarySlideshow';
 
 function App() {
   return (
@@ -67,6 +68,7 @@ function App() {
           </main>
           <Footer />
           <InstallPrompt />
+          <AnniversarySlideshow />
         </div>
       </BrowserRouter>
     </AuthProvider>
