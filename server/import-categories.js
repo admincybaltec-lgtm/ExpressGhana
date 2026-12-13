@@ -37,8 +37,8 @@ async function importAll() {
       if (existing) { console.log('Skip (exists):', productName); continue; }
       const imagePath = `/categories/${folder.name}/${file}`;
       await run(
-        'INSERT INTO products (name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
-        [productName, productName, category, 99.00, 'USD', 'piece', 100, 1, imagePath, '', 'active']
+        'INSERT INTO products (name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status, country, supplier_type) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)',
+        [productName, productName, category, 99.00, 'USD', 'piece', 100, 1, imagePath, '', 'active', 'CN', 'factory']
       );
       console.log('Added:', productName);
     }

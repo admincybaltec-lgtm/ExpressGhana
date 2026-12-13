@@ -22,6 +22,8 @@ import { Admin } from './pages/Admin';
 import { FooterInfoPage } from './pages/FooterInfo';
 import { B2BShop } from './pages/B2BShop';
 import { ProductDetail } from './pages/ProductDetail';
+import { TradeInquiry } from './pages/TradeInquiry';
+import { Suppliers } from './pages/Suppliers';
 import AnniversarySlideshow from './slide/AnniversarySlideshow';
 
 function App() {
@@ -44,6 +46,8 @@ function App() {
               <Route path="/freight" element={<ProtectedRoute><Freight /></ProtectedRoute>} />
               <Route path="/pickups" element={<ProtectedRoute><Pickups /></ProtectedRoute>} />
               <Route path="/b2b-shop" element={<B2BShop />} />
+              <Route path="/b2b-shop/rfq" element={<TradeInquiry />} />
+              <Route path="/b2b-shop/suppliers" element={<Suppliers />} />
               <Route path="/b2b-shop/:id" element={<ProductDetail />} />
               <Route path="/bookings" element={<ProtectedRoute><MyBookings /></ProtectedRoute>} />
               <Route path="/dashboard" element={<ProtectedRoute><Dashboard /></ProtectedRoute>} />

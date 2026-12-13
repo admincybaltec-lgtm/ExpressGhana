@@ -252,8 +252,55 @@ export type Product = {
   images?: string;
   specifications?: string;
   status: string;
+  supplier_name?: string;
+  supplier_type?: string;
+  country?: string;
+  city?: string;
+  verified?: number;
+  lead_time_days?: number;
   created_at: string;
   updated_at: string;
+};
+
+export type Supplier = {
+  id: number;
+  name: string;
+  type: string;
+  country: string;
+  city?: string;
+  categories?: string;
+  description?: string;
+  email?: string;
+  phone?: string;
+  whatsapp?: string;
+  website?: string;
+  verified?: number;
+  min_order?: string;
+  lead_time_days?: number;
+  images?: string;
+  status: string;
+  created_at: string;
+};
+
+export type CountryCount = {
+  code: string;
+  products: number;
+  suppliers: number;
+  factories: number;
+};
+
+export type TradeInquiryType = 'rfq' | 'factory_meeting' | 'logistics_quote';
+
+export type TradeInquiry = {
+  id: number;
+  type: TradeInquiryType;
+  reference: string;
+  contact_name: string;
+  email: string;
+  product_name?: string;
+  destination_country?: string;
+  status: string;
+  created_at: string;
 };
 
 export type ProductCategory = {

@@ -1,9 +1,9 @@
 import { useState, useEffect } from 'react';
 import { useParams, Link } from 'react-router-dom';
 import api, { type Product } from '../api/api';
-import { ChevronLeft, ChevronRight, X, Minus, Plus, Package, Truck, Shield, Wrench, Zap, Droplets, Box, RotateCcw, CheckCircle, AlertCircle } from 'lucide-react';
+import { ChevronLeft, ChevronRight, X, Minus, Plus, Package, Truck, Shield, Wrench, Zap, Droplets, Box, RotateCcw, CheckCircle, AlertCircle, Factory, Handshake, Ship, MapPin, Clock, BadgeCheck } from 'lucide-react';
+import { supplierTypeLabel, countryName } from '../lib/trade';
 import { formatCurrency } from '../lib/utils';
-import { Button } from '../components/ui/Button';
 import { Card } from '../components/ui/Card';
 import { Badge } from '../components/ui/Badge';
 import { PageHeader } from '../components/layout/PageHeader';
@@ -39,10 +39,6 @@ export function ProductDetail() {
   const [imageIndex, setImageIndex] = useState(0);
   const [images, setImages] = useState<string[]>([]);
 
-  useEffect(() => {
-    fetchProduct();
-  }, [id]);
-
   const fetchProduct = async () => {
     if (!id) return;
     setLoading(true);
@@ -60,6 +56,11 @@ export function ProductDetail() {
       setLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchProduct();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [id]);
 
   const handleQuantityChange = (delta: number) => {
     if (!product) return;
@@ -117,7 +118,7 @@ export function ProductDetail() {
               {images.length > 0 ? (
                 <>
                   <img
-                    src={images[imageIndex]}
+                    src={encodeURI(images[imageIndex])}
                     alt={`${product.name} - Image ${imageIndex + 1}`}
                     className="absolute inset-0 h-full w-full object-cover"
                   />
@@ -223,6 +224,29 @@ export function ProductDetail() {
               </div>
             </div>
 
+            <div className="mb-6 p-4 bg-blue-50 rounded-xl border border-blue-100">
+              <div className="flex items-start justify-between gap-3">
+                <div>
+                  <h3 className="font-semibold text-gray-900 flex items-center gap-2">
+                    <Factory className="h-5 w-5 text-blue-700 shrink-0" />
+                    {product.supplier_name || (product.country === 'CN' ? 'Verified Chinese supplier' : 'Verified supplier')}
+                    {product.verified ? <BadgeCheck className="h-4 w-4 text-emerald-600 shrink-0" aria-label="Verified supplier" /> : null}
+                  </h3>
+                  <p className="text-sm text-gray-600 mt-1 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>{supplierTypeLabel(product.supplier_type)}</span>
+                    <span className="inline-flex items-center gap-1"><MapPin className="h-3.5 w-3.5" />{product.city ? `${product.city}, ` : ''}{countryName(product.country) || 'China'}</span>
+                    {product.lead_time_days ? <span className="inline-flex items-center gap-1"><Clock className="h-3.5 w-3.5" />Lead time {product.lead_time_days} days</span> : null}
+                  </p>
+                </div>
+                <Link
+                  to={product.supplier_name ? `/b2b-shop/rfq?type=factory_meeting&supplierName=${encodeURIComponent(product.supplier_name)}&origin=${product.country || 'CN'}` : '/b2b-shop/suppliers'}
+                  className="text-sm font-semibold text-blue-700 hover:underline shrink-0"
+                >
+                  Meet supplier
+                </Link>
+              </div>
+            </div>
+
             <div className="mb-6">
               <label className="label">Quantity</label>
               <div className="flex items-center gap-4">
@@ -264,22 +288,37 @@ export function ProductDetail() {
               </div>
             </div>
 
-            <div className="flex gap-3 mt-auto pt-4 border-t border-gray-100">
-              <Button
-                className="flex-1"
-                disabled={isOutOfStock}
-                onClick={() => {
-                  alert(`Added ${quantity} ${product.unit}(s) of ${product.name} to inquiry. In a full implementation, this would add to a quote/cart.`);
-                }}
-              >
-                <RotateCcw className="w-5 h-5 mr-2" />
-                Request Quote
-              </Button>
-              <Button variant="secondary" className="flex-1">
-                <Link to="/contact" className="flex items-center justify-center gap-2">
+            <div className="mt-auto pt-4 border-t border-gray-100 space-y-3">
+              <div className="flex gap-3">
+                <Link
+                  to={`/b2b-shop/rfq?type=rfq&productId=${product.id}&productName=${encodeURIComponent(product.name)}&category=${encodeURIComponent(product.category)}&origin=${product.country || 'CN'}&quantity=${quantity}`}
+                  className={`flex-1 inline-flex items-center justify-center rounded-xl bg-brand-600 px-6 py-3.5 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 transition hover:bg-brand-700 ${isOutOfStock ? 'pointer-events-none opacity-50' : ''}`}
+                  aria-disabled={isOutOfStock}
+                >
+                  <RotateCcw className="w-5 h-5 mr-2" />
+                  Request Quote ({quantity} {product.unit})
+                </Link>
+                <Link
+                  to={`/b2b-shop/rfq?type=factory_meeting&productId=${product.id}&productName=${encodeURIComponent(product.name)}&supplierName=${encodeURIComponent(product.supplier_name || '')}&origin=${product.country || 'CN'}`}
+                  className="flex-1 inline-flex items-center justify-center rounded-xl bg-white text-brand-700 border border-brand-600 px-6 py-3.5 text-sm font-semibold transition hover:bg-brand-50"
+                >
+                  <Handshake className="w-5 h-5 mr-2" />
+                  Meet the {supplierTypeLabel(product.supplier_type).toLowerCase()}
+                </Link>
+              </div>
+              <div className="flex gap-3">
+                <Link
+                  to={`/b2b-shop/rfq?type=logistics_quote&productId=${product.id}&productName=${encodeURIComponent(product.name)}&origin=${product.country || 'CN'}`}
+                  className="flex-1 inline-flex items-center justify-center rounded-xl bg-slate-950 px-6 py-3.5 text-sm font-semibold text-white shadow-md transition hover:bg-brand-800"
+                >
+                  <Ship className="w-5 h-5 mr-2" />
+                  Ship this to me
+                </Link>
+                <Link to="/contact" className="flex-1 inline-flex items-center justify-center rounded-xl bg-white text-gray-700 border border-gray-200 px-6 py-3.5 text-sm font-semibold transition hover:bg-gray-50">
+                  <Truck className="w-5 h-5 mr-2" />
                   Contact Sales
                 </Link>
-              </Button>
+              </div>
             </div>
           </Card>
         </div>

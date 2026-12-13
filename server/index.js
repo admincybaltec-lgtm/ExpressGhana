@@ -35,6 +35,8 @@ app.use('/api/helicopter-bookings', require('./routes/helicopterBookings'));
 app.use('/api/vehicles', require('./routes/vehicles'));
 app.use('/api/vehicle-bookings', require('./routes/vehicleBookings'));
 app.use('/api/payments', require('./routes/payments'));
+app.use('/api/products', require('./routes/products'));
+app.use('/api/trade', require('./routes/trade'));
 app.use('/api/admin', require('./routes/admin'));
 app.use('/api/users', require('./routes/users'));
 
@@ -50,6 +52,11 @@ const server = init().then(async () => {
     await importAll();
     console.log('Imported category products');
   } catch (e) { console.error('Import failed', e); }
+  try {
+    const { seedSuppliers } = require('./seed-suppliers');
+    await seedSuppliers();
+    console.log('Seeded factory/distributor directory');
+  } catch (e) { console.error('Supplier seed failed', e); }
   const s = app.listen(PORT, () => {
     console.log(`Server running on port ${PORT}`);
   });

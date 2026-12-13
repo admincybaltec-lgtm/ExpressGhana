@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { useSearchParams } from 'react-router-dom';
 import api, { type Freight } from '../api/api';
 import { Truck, Package, Briefcase, MapPin, Calendar, Weight } from 'lucide-react';
 import { formatCurrency } from '../lib/utils';
@@ -26,6 +27,7 @@ const CARGO_TYPES = [
 ];
 
 export function Freight() {
+  const [searchParams] = useSearchParams();
   const [freights, setFreights] = useState<Freight[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState('');
@@ -37,8 +39,8 @@ export function Freight() {
     description: '',
     weight_kg: '',
     dimensions: '',
-    origin: '',
-    destination: '',
+    origin: searchParams.get('origin') || '',
+    destination: searchParams.get('destination') || '',
     pickup_date: '',
     delivery_date: '',
   });
@@ -146,11 +148,11 @@ export function Freight() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="space-y-2">
                   <label className="label flex items-center gap-1"><MapPin className="h-4 w-4" /> Origin</label>
-                  <Input type="text" required placeholder="e.g. Accra Port" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })} />
+                  <Input type="text" required placeholder="e.g. Guangzhou, China" value={form.origin} onChange={(e) => setForm({ ...form, origin: e.target.value })} />
                 </div>
                 <div className="space-y-2">
                   <label className="label flex items-center gap-1"><MapPin className="h-4 w-4" /> Destination</label>
-                  <Input type="text" required placeholder="e.g. Kumasi Warehouse" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} />
+                  <Input type="text" required placeholder="e.g. London, UK · Toronto, Canada · Hamburg, Germany · Tema, Ghana" value={form.destination} onChange={(e) => setForm({ ...form, destination: e.target.value })} />
                 </div>
               </div>
 

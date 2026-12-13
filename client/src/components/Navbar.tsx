@@ -16,7 +16,7 @@ const navItems = [
   { label: 'Vehicles', href: '/vehicles', icon: Car },
   { label: 'Freight & Cargo', href: '/freight', icon: Truck },
   { label: 'Airport Pickups', href: '/pickups', icon: Car },
-  { label: 'B2B Shop', href: '/b2b-shop', icon: Package },
+  { label: 'B2B Marketplace', href: '/b2b-shop', icon: Package },
 ];
 
 export function Navbar() {

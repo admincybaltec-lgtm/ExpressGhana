@@ -228,8 +228,82 @@ async function init() {
     images TEXT,
     specifications TEXT,
     status TEXT DEFAULT 'active',
+    supplier_name TEXT,
+    supplier_type TEXT DEFAULT 'factory',
+    country TEXT DEFAULT 'CN',
+    city TEXT,
+    verified INTEGER DEFAULT 0,
+    lead_time_days INTEGER,
     created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
     updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  `);
+
+  // Marketplace (B2B) columns on pre-existing products tables.
+  // Imported catalogue goods are China-sourced, so backfill defaults to CN / factory.
+  const ensureProductColumn = async (column, definition) => {
+    const cols = usePostgres
+      ? await all("SELECT column_name FROM information_schema.columns WHERE table_name = 'products'")
+      : await all('PRAGMA table_info(products)');
+    const exists = cols.some((c) => (usePostgres ? c.column_name : c.name) === column);
+    if (!exists) await run(`ALTER TABLE products ADD COLUMN ${column} ${definition}`);
+  };
+  await ensureProductColumn('supplier_name', 'TEXT');
+  await ensureProductColumn('supplier_type', "TEXT DEFAULT 'factory'");
+  await ensureProductColumn('country', "TEXT DEFAULT 'CN'");
+  await ensureProductColumn('city', 'TEXT');
+  await ensureProductColumn('verified', 'INTEGER DEFAULT 0');
+  await ensureProductColumn('lead_time_days', 'INTEGER');
+  await run(`UPDATE products SET country = 'CN' WHERE country IS NULL OR country = ''`);
+  await run(`UPDATE products SET supplier_type = 'factory' WHERE supplier_type IS NULL OR supplier_type = ''`);
+
+  await createTable('suppliers', `
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    name TEXT NOT NULL,
+    type TEXT NOT NULL DEFAULT 'factory',
+    country TEXT NOT NULL DEFAULT 'CN',
+    city TEXT,
+    categories TEXT,
+    description TEXT,
+    email TEXT,
+    phone TEXT,
+    whatsapp TEXT,
+    website TEXT,
+    verified INTEGER DEFAULT 0,
+    min_order TEXT,
+    lead_time_days INTEGER,
+    images TEXT,
+    status TEXT DEFAULT 'active',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+  `);
+
+  await createTable('trade_inquiries', `
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    user_id INTEGER,
+    type TEXT NOT NULL DEFAULT 'rfq',
+    reference TEXT UNIQUE NOT NULL,
+    supplier_id INTEGER,
+    product_id INTEGER,
+    product_name TEXT,
+    category TEXT,
+    quantity TEXT,
+    unit TEXT,
+    origin_country TEXT DEFAULT 'CN',
+    destination_country TEXT,
+    target_budget TEXT,
+    company_name TEXT,
+    contact_name TEXT NOT NULL,
+    email TEXT NOT NULL,
+    phone TEXT,
+    preferred_date TEXT,
+    meeting_mode TEXT,
+    logistics_mode TEXT,
+    weight_kg REAL,
+    message TEXT,
+    status TEXT DEFAULT 'new',
+    created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+    FOREIGN KEY (user_id) REFERENCES users(id),
+    FOREIGN KEY (supplier_id) REFERENCES suppliers(id),
+    FOREIGN KEY (product_id) REFERENCES products(id)
   `);
 
   const idxSql = [
@@ -242,6 +316,12 @@ async function init() {
     'idx_vehicle_bookings_user ON vehicle_bookings(user_id)',
     'idx_products_category ON products(category)',
     'idx_products_status ON products(status)',
+    'idx_products_country ON products(country)',
+    'idx_suppliers_country ON suppliers(country)',
+    'idx_suppliers_type ON suppliers(type)',
+    'idx_trade_inquiries_user ON trade_inquiries(user_id)',
+    'idx_trade_inquiries_type ON trade_inquiries(type)',
+    'idx_trade_inquiries_status ON trade_inquiries(status)',
   ];
 
   for (const idx of idxSql) {

@@ -3,6 +3,16 @@ import { Mail, MapPin, Phone, Plane } from 'lucide-react';
 
 const footerLinks = [
   {
+    title: 'B2B Marketplace',
+    items: [
+      { label: 'Buy from China', href: '/b2b-shop?country=CN' },
+      { label: 'Meet Factories & Distributors', href: '/b2b-shop/suppliers' },
+      { label: 'Post an RFQ', href: '/b2b-shop/rfq?type=rfq' },
+      { label: 'Logistics — Shipping Quote', href: '/b2b-shop/rfq?type=logistics_quote&origin=CN' },
+      { label: 'UK · Canada · Germany Hubs', href: '/b2b-shop' },
+    ],
+  },
+  {
     title: 'Company',
     items: [
       { label: 'About Us', href: '/about' },

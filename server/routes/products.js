@@ -5,6 +5,9 @@ const { authenticateToken, requireRole } = require('../middleware/auth');
 
 const router = express.Router();
 
+const COUNTRIES = ['CN', 'GB', 'CA', 'DE', 'GH', 'US', 'FR', 'NL', 'IN', 'AE', 'NG', 'KE', 'ZA', 'OTHER'];
+const SUPPLIER_TYPES = ['factory', 'distributor', 'trading_company', 'wholesaler'];
+
 const PRODUCT_CATEGORIES = [
   'agriculture_food',
   'food_beverages',
@@ -50,7 +53,7 @@ const PRODUCT_CATEGORIES = [
 // Get all products (public)
 router.get('/', async (req, res) => {
   try {
-    const { category, status = 'active', search, minPrice, maxPrice, page = 1, limit = 20 } = req.query;
+    const { category, country, supplierType, status = 'active', search, minPrice, maxPrice, page = 1, limit = 20 } = req.query;
     let sql = `SELECT * FROM products WHERE 1=1`;
     const params = [];
 
@@ -59,14 +62,24 @@ router.get('/', async (req, res) => {
       params.push(category);
     }
 
+    if (country && COUNTRIES.includes(country)) {
+      sql += ` AND country = ?`;
+      params.push(country);
+    }
+
+    if (supplierType && SUPPLIER_TYPES.includes(supplierType)) {
+      sql += ` AND supplier_type = ?`;
+      params.push(supplierType);
+    }
+
     if (status) {
       sql += ` AND status = ?`;
       params.push(status);
     }
 
     if (search) {
-      sql += ` AND (name LIKE ? OR description LIKE ?)`;
-      params.push(`%${search}%`, `%${search}%`);
+      sql += ` AND (name LIKE ? OR description LIKE ? OR supplier_name LIKE ? OR city LIKE ?)`;
+      params.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
     }
 
     if (minPrice) {
@@ -80,7 +93,7 @@ router.get('/', async (req, res) => {
     }
 
     const offset = (parseInt(page) - 1) * parseInt(limit);
-    sql += ` ORDER BY created_at DESC LIMIT ? OFFSET ?`;
+    sql += ` ORDER BY verified DESC, created_at DESC LIMIT ? OFFSET ?`;
     params.push(parseInt(limit), offset);
 
     const products = await all(sql, params);
@@ -91,13 +104,21 @@ router.get('/', async (req, res) => {
       countSql += ` AND category = ?`;
       countParams.push(category);
     }
+    if (country && COUNTRIES.includes(country)) {
+      countSql += ` AND country = ?`;
+      countParams.push(country);
+    }
+    if (supplierType && SUPPLIER_TYPES.includes(supplierType)) {
+      countSql += ` AND supplier_type = ?`;
+      countParams.push(supplierType);
+    }
     if (status) {
       countSql += ` AND status = ?`;
       countParams.push(status);
     }
     if (search) {
-      countSql += ` AND (name LIKE ? OR description LIKE ?)`;
-      countParams.push(`%${search}%`, `%${search}%`);
+      countSql += ` AND (name LIKE ? OR description LIKE ? OR supplier_name LIKE ? OR city LIKE ?)`;
+      countParams.push(`%${search}%`, `%${search}%`, `%${search}%`, `%${search}%`);
     }
     if (minPrice) {
       countSql += ` AND price >= ?`;
@@ -130,7 +151,7 @@ router.get('/categories', async (req, res) => {
     const categories = await all('SELECT category, COUNT(*) as count FROM products WHERE status = ? GROUP BY category', ['active']);
     res.json({ categories: PRODUCT_CATEGORIES.map(cat => ({
       value: cat,
-      label: cat.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase()),
+      label: cat.replace(/_/g, ' ').replace(/\b\w/g, l => l.toUpperCase()),
       count: categories.find(c => c.category === cat)?.count || 0
     })) });
   } catch (err) {
@@ -163,6 +184,12 @@ router.post('/', authenticateToken, requireRole('admin'), [
   body('min_order_quantity').optional().isInt({ min: 1 }),
   body('images').optional().trim(),
   body('specifications').optional().trim(),
+  body('supplier_name').optional().trim(),
+  body('supplier_type').optional().isIn(SUPPLIER_TYPES),
+  body('country').optional().isIn(COUNTRIES),
+  body('city').optional().trim(),
+  body('verified').optional().isInt({ min: 0, max: 1 }),
+  body('lead_time_days').optional().isInt({ min: 0 }),
   body('status').optional().isIn(['active', 'inactive', 'discontinued']),
 ], async (req, res) => {
   const errors = validationResult(req);
@@ -170,14 +197,15 @@ router.post('/', authenticateToken, requireRole('admin'), [
 
   const {
     name, description, category, price, currency = 'USD', unit = 'piece',
-    stock_quantity = 0, min_order_quantity = 1, images, specifications, status = 'active'
+    stock_quantity = 0, min_order_quantity = 1, images, specifications, status = 'active',
+    supplier_name, supplier_type = 'factory', country = 'CN', city, verified = 0, lead_time_days
   } = req.body;
 
   try {
     const result = await run(
-      `INSERT INTO products (name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status)
-       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
-      [name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status]
+      `INSERT INTO products (name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status, supplier_name, supplier_type, country, city, verified, lead_time_days)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?) RETURNING id`,
+      [name, description, category, price, currency, unit, stock_quantity, min_order_quantity, images, specifications, status, supplier_name || null, supplier_type, country, city || null, verified ? 1 : 0, lead_time_days || null]
     );
     const product = await get('SELECT * FROM products WHERE id = ?', [result.lastID]);
     res.status(201).json({ message: 'Product created', product });
@@ -195,11 +223,17 @@ router.put('/:id', authenticateToken, requireRole('admin'), async (req, res) => 
 
     const fields = [];
     const params = [];
-    const allowed = ['name', 'description', 'category', 'price', 'currency', 'unit', 'stock_quantity', 'min_order_quantity', 'images', 'specifications', 'status'];
+    const allowed = ['name', 'description', 'category', 'price', 'currency', 'unit', 'stock_quantity', 'min_order_quantity', 'images', 'specifications', 'status', 'supplier_name', 'supplier_type', 'country', 'city', 'verified', 'lead_time_days'];
     for (const key of allowed) {
       if (key in req.body) {
         if (key === 'category' && !PRODUCT_CATEGORIES.includes(req.body[key])) {
           return res.status(400).json({ error: 'Invalid category' });
+        }
+        if (key === 'supplier_type' && !SUPPLIER_TYPES.includes(req.body[key])) {
+          return res.status(400).json({ error: 'Invalid supplier type' });
+        }
+        if (key === 'country' && !COUNTRIES.includes(req.body[key])) {
+          return res.status(400).json({ error: 'Invalid country' });
         }
         if (key === 'status' && !['active', 'inactive', 'discontinued'].includes(req.body[key])) {
           return res.status(400).json({ error: 'Invalid status' });

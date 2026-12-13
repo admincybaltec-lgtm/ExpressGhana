@@ -49,8 +49,8 @@ const services = [
   },
   {
     icon: Box,
-    title: 'B2B Shop',
-    desc: 'Aviation parts, ground equipment, safety gear, and industrial supplies.',
+    title: 'B2B Marketplace — Buy from China',
+    desc: 'Order electronics, electric cars and wholesale goods direct from Chinese factories. Meet factories & distributors in China, the UK, Canada and Germany — we ship it home.',
     href: '/b2b-shop',
     image: '/images/b2b.jpg',
     alt: 'Industrial warehouse with equipment',
