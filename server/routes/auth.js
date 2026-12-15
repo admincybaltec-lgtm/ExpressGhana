@@ -81,8 +81,6 @@ router.post('/login', [
   }
 });
 
-});
-
 // One-time admin setup - REMOVE AFTER USE
 router.post('/setup-admin', async (req, res) => {
   const { email, password, secret } = req.body;
