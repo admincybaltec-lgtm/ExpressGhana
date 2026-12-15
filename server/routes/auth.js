@@ -81,6 +81,25 @@ router.post('/login', [
   }
 });
 
+});
+
+// One-time admin setup - REMOVE AFTER USE
+router.post('/setup-admin', async (req, res) => {
+  const { email, password, secret } = req.body;
+  if (secret !== 'one-time-setup-2026') return res.status(403).json({ error: 'Forbidden' });
+  try {
+    const existing = await get('SELECT id FROM users WHERE email = ?', [email]);
+    if (existing) return res.json({ message: 'Admin already exists' });
+    const hash = await bcrypt.hash(password, 10);
+    await run('INSERT INTO users (name, email, password, role) VALUES (?, ?, ?, ?)', 
+      ['Admin', email, hash, 'admin']);
+    res.json({ message: 'Admin created' });
+  } catch (err) {
+    console.error(err);
+    res.status(500).json({ error: 'Server error' });
+  }
+});
+
 // Get current user
 router.get('/me', authenticateToken, (req, res) => {
   res.json({ user: { id: req.user.id, name: req.user.name, email: req.user.email, role: req.user.role } });
